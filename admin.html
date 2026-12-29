@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Creators · Herbliss admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#193e29;--deep:#102f1c;--cream:#f9f4eb;--ginger:#eb922a;--ginger-ink:#a84b08;
+  --ink:#102f1c;--text:#44574a;--muted:#6f8073;--faint:#9aa89e;--line:rgba(16,47,28,.1);--card:#fffefb;--bad:#a3381a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:var(--cream);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:14px;line-height:1.45}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ginger);outline-offset:2px}
+.mono{font-family:"Space Mono",monospace}
+.eyebrow{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 15px;border:1px solid rgba(16,47,28,.2);border-radius:10px;background:var(--card);font-size:13.5px;font-weight:600;white-space:nowrap;transition:.15s}
+a.btn{color:var(--ink);text-decoration:none}
+.btn:hover{border-color:var(--forest);color:var(--forest)}
+.btn.primary{border-color:transparent;background:linear-gradient(135deg,#235639,var(--deep));color:var(--cream);box-shadow:0 8px 20px rgba(16,47,28,.24)}
+.btn.primary:hover{color:var(--cream);transform:translateY(-1px)}
+.btn.danger{border-color:rgba(163,56,26,.35);color:var(--bad)}
+.btn.danger:hover{border-color:var(--bad);background:rgba(163,56,26,.06);color:var(--bad)}
+.btn.small{height:30px;padding:0 10px;border-radius:8px;font-size:12.5px}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.icon-btn{width:28px;height:28px;display:inline-grid;place-items:center;border:0;border-radius:7px;background:none;color:var(--muted)}
+.icon-btn:hover{background:rgba(16,47,28,.07);color:var(--forest)}
+
+/* password gate */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(90% 70% at 50% 0%,#fff9ee,var(--cream))}
+.gate form{width:100%;max-width:360px;padding:30px 28px 26px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 18px 50px rgba(16,47,28,.1)}
+.gate-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:11px;background:var(--forest)}
+.gate-icon svg{width:30px;height:30px}
+.gate h1{margin:8px 0 6px;font-size:26px;letter-spacing:-.5px}
+.gate p{margin:0 0 22px;color:var(--muted)}
+.field label{display:block;margin-bottom:7px}
+.field input,.field textarea,.search input,select{width:100%;height:42px;padding:0 13px;border:1.5px solid rgba(16,47,28,.2);border-radius:10px;background:#fff;font-size:14px;outline:none}
+.field textarea{height:76px;padding:10px 13px;resize:vertical}
+.field input:focus,.field textarea:focus,.search input:focus,select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(25,62,41,.12)}
+.field{margin-bottom:14px}
+.field small{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+.check{display:flex;align-items:center;gap:8px;margin:2px 0 16px;font-size:13px;color:var(--text)}
+.check input{width:16px;height:16px;accent-color:var(--forest)}
+.error{min-height:18px;margin:0 0 8px;font-size:12.5px;color:var(--bad)}
+.gate .btn{width:100%;height:44px}
+
+/* app */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 26px;border-bottom:1px solid var(--line);background:rgba(255,254,251,.92);backdrop-filter:blur(8px)}
+.top svg.logo,.top .logo svg{height:22px;width:auto;display:block}
+.top .tag{padding:3px 9px;border-radius:20px;background:rgba(25,62,41,.08);color:var(--forest);font-family:"Space Mono",monospace;font-size:10px;letter-spacing:1.4px;text-transform:uppercase}
+.top .grow{flex:1}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 26px 70px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}
+.head h1{margin:4px 0 2px;font-size:30px;letter-spacing:-.7px}
+.head p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat{padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stat b{display:block;margin-top:6px;font-size:27px;font-weight:700;letter-spacing:-.6px;line-height:1.1}
+.stat small{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.search{flex:1;min-width:200px;max-width:340px}
+.search input{height:38px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:32px;padding:0 12px;border:1px solid rgba(16,47,28,.16);border-radius:20px;background:none;font-size:12.5px;color:var(--text)}
+.chip b{margin-left:5px;font-weight:600;color:var(--faint)}
+.chip[aria-pressed="true"]{border-color:var(--forest);background:var(--forest);color:var(--cream)}
+.chip[aria-pressed="true"] b{color:rgba(249,244,235,.65)}
+.tools select{width:auto;height:38px;margin-left:auto;font-size:13px}
+
+/* list */
+.list{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.cols{display:grid;grid-template-columns:minmax(170px,1.5fr) 186px 96px minmax(130px,1fr) 104px 172px;align-items:center;gap:14px;padding:0 18px}
+.list-head{height:38px;border-bottom:1px solid var(--line);background:rgba(16,47,28,.025)}
+.row{border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row-main{min-height:62px;padding-top:9px;padding-bottom:9px}
+.who{display:flex;align-items:center;gap:11px;min-width:0;border:0;background:none;padding:0;text-align:left}
+.avatar{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:rgba(25,62,41,.1);color:var(--forest);font-weight:700;font-size:13px}
+.who-text{min-width:0}
+.who-text b,.who-text small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who-text b{font-size:14px;font-weight:600}
+.who-text small{font-size:12px;color:var(--muted)}
+.who:hover .who-text b{color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+.code{display:flex;align-items:center;gap:4px;font-family:"Space Mono",monospace;font-size:12.5px;letter-spacing:.3px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:20px;font-size:12px;font-weight:600}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.active{background:rgba(25,62,41,.09);color:var(--forest)}
+.pill.paused{background:rgba(168,75,8,.1);color:var(--ginger-ink)}
+.prog{display:flex;align-items:center;gap:9px}
+.prog i{flex:1;height:6px;border-radius:4px;overflow:hidden;background:rgba(16,47,28,.09)}
+.prog i u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--forest),#3d7d56)}
+.prog span{flex-shrink:0;width:42px;font-family:"Space Mono",monospace;font-size:11.5px;color:var(--text);text-align:right}
+.seen{font-size:13px;color:var(--text)}
+.seen.never{color:var(--faint)}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.label{display:none}
+.detail{padding:4px 18px 20px 63px}
+.detail-meta{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
+.detail-meta b{font-weight:600;color:var(--ink)}
+.note{margin:0 0 14px;padding:10px 13px;border-radius:10px;background:rgba(235,146,42,.1);font-size:13px;color:var(--text);white-space:pre-wrap}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 22px;margin-bottom:16px}
+.mod h3{margin:0 0 6px;font-size:12.5px;font-weight:600}
+.mod h3 span{margin-left:6px;font-family:"Space Mono",monospace;font-size:10.5px;font-weight:400;color:var(--faint)}
+.les{display:flex;align-items:baseline;gap:8px;padding:2.5px 0;font-size:12.5px;color:var(--muted)}
+.les i{flex-shrink:0;width:14px;height:14px;display:grid;place-items:center;align-self:center;border:1px solid rgba(16,47,28,.2);border-radius:50%;font-style:normal;font-size:8px;line-height:1}
+.les.done{color:var(--ink)}
+.les.done i{border-color:var(--ginger);background:var(--ginger);color:#fff}
+.les span{flex:1;min-width:0}
+.les time{flex-shrink:0;font-family:"Space Mono",monospace;font-size:10.5px;color:var(--faint)}
+.detail-acts{display:flex;flex-wrap:wrap;gap:8px}
+.empty{padding:54px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;margin-bottom:4px;font-size:16px;color:var(--ink)}
+.empty .btn{margin-top:14px}
+
+/* dialogs */
+dialog{width:calc(100% - 32px);max-width:440px;padding:0;border:0;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(8,24,14,.35)}
+dialog::backdrop{background:rgba(8,24,14,.45)}
+.dlg{padding:24px 24px 22px}
+.dlg h2{margin:0 0 4px;font-size:20px;letter-spacing:-.3px}
+.dlg>p{margin:0 0 18px;color:var(--muted)}
+.dlg-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.bigcode{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:13px 15px;border-radius:12px;background:var(--forest);color:var(--cream);font-family:"Space Mono",monospace;font-size:19px;font-weight:700;letter-spacing:1px}
+.bigcode .icon-btn{color:var(--cream)}
+.bigcode .icon-btn:hover{background:rgba(249,244,235,.14);color:#fff}
+.invite{margin:0 0 16px;padding:12px 14px;border:1px dashed rgba(16,47,28,.25);border-radius:12px;font-size:13px;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.toast{position:fixed;left:50%;bottom:22px;z-index:300;transform:translate(-50%,20px);padding:10px 16px;border-radius:11px;background:var(--deep);color:var(--cream);font-size:13px;box-shadow:0 10px 30px rgba(8,24,14,.3);opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:980px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .list-head{display:none}
+  .cols{grid-template-columns:1fr 1fr;gap:10px 14px}
+  .row-main{padding-top:14px;padding-bottom:14px}
+  .row-main>.who,.row-main>.acts{grid-column:1/-1}
+  .acts{justify-content:flex-start}
+  .label{display:block;margin-bottom:3px;font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint)}
+  .detail{padding-left:18px}
+}
+@media (max-width:560px){
+  .top{padding:10px 14px}.wrap{padding:18px 14px 60px}
+  .head h1{font-size:25px}
+  .top .tag{display:none}
+  .tools select{margin-left:0;width:100%}
+  .search{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <form id="gate-form" autocomplete="off">
+    <div class="gate-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="herbliss"><title>herbliss</title><g transform="translate(300.00,404.06) scale(1.6339)"><defs><mask id="mad" maskUnits="userSpaceOnUse" x="-200" y="-200" width="400" height="400"><rect x="-200" y="-200" width="400" height="400" fill="#fff"/><path d="M0.0,0.0 C-40.0,-34.0 -46.0,-98.0 0.0,-130.0 C46.0,-98.0 40.0,-34.0 0.0,0.0Z" fill="#000" stroke="#000" stroke-width="14" stroke-linejoin="round"/></mask></defs><path mask="url(#mad)" fill="#F9F4EB" fill-rule="evenodd" d="M-6.0,-2.0 C-48.52,13.17 -98.77,-9.88 -102.82,-57.9 C-59.21,-78.4 -14.12,-46.41 -6.0,-2.0ZM6.0,-2.0 C14.12,-46.41 59.21,-78.4 102.82,-57.9 C98.77,-9.88 48.52,13.17 6.0,-2.0ZM-14.94,-7.16 C-41.69,-18.45 -67.47,-34.16 -83.46,-46.72 C-64.59,-39.15 -38.09,-24.68 -14.94,-7.16ZM14.94,-7.16 C38.09,-24.68 64.59,-39.15 83.46,-46.72 C67.47,-34.16 41.69,-18.45 14.94,-7.16Z"/><path fill="#F9F4EB" fill-rule="evenodd" d="M0.0,0.0 C-40.0,-34.0 -46.0,-98.0 0.0,-130.0 C46.0,-98.0 40.0,-34.0 0.0,0.0ZM0.0,-12.0 C-3.6,-45.5 -2.88,-80.6 0.0,-104.0 C2.88,-80.6 3.6,-45.5 0.0,-12.0Z"/></g></svg></div>
+    <div class="eyebrow" style="margin-top:22px">Herbliss · Creator course</div>
+    <h1>Creator admin</h1>
+    <p>See who is in the course, add creators and switch access on or off.</p>
+    <div class="field">
+      <label class="eyebrow" for="key">Admin password</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+    </div>
+    <label class="check"><input type="checkbox" id="keep"> Keep me signed in on this device</label>
+    <p class="error" id="gate-error" role="alert"></p>
+    <button class="btn primary" type="submit" id="gate-btn">Open admin</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1149 236" role="img" aria-label="herbliss"><title>herbliss</title><g transform="translate(156.45,189.13) scale(1.0936)"><defs><mask id="mhz" maskUnits="userSpaceOnUse" x="-200" y="-200" width="400" height="400"><rect x="-200" y="-200" width="400" height="400" fill="#fff"/><path d="M0.0,0.0 C-40.0,-34.0 -46.0,-98.0 0.0,-130.0 C46.0,-98.0 40.0,-34.0 0.0,0.0Z" fill="#000" stroke="#000" stroke-width="14" stroke-linejoin="round"/></mask></defs><path mask="url(#mhz)" fill="#193E29" fill-rule="evenodd" d="M-6.0,-2.0 C-48.52,13.17 -98.77,-9.88 -102.82,-57.9 C-59.21,-78.4 -14.12,-46.41 -6.0,-2.0ZM6.0,-2.0 C14.12,-46.41 59.21,-78.4 102.82,-57.9 C98.77,-9.88 48.52,13.17 6.0,-2.0ZM-14.94,-7.16 C-41.69,-18.45 -67.47,-34.16 -83.46,-46.72 C-64.59,-39.15 -38.09,-24.68 -14.94,-7.16ZM14.94,-7.16 C38.09,-24.68 64.59,-39.15 83.46,-46.72 C67.47,-34.16 41.69,-18.45 14.94,-7.16Z"/><path fill="#193E29" fill-rule="evenodd" d="M0.0,0.0 C-40.0,-34.0 -46.0,-98.0 0.0,-130.0 C46.0,-98.0 40.0,-34.0 0.0,0.0ZM0.0,-12.0 C-3.6,-45.5 -2.88,-80.6 0.0,-104.0 C2.88,-80.6 3.6,-45.5 0.0,-12.0Z"/></g><path fill="#193E29" d="M424.2956851674237 126.8V192.0H390.2956851674237V131.4Q390.2956851674237 120.2 384.49568516742374 114.0Q378.69568516742373 107.8 368.8956851674237 107.8Q359.0956851674237 107.8 353.2956851674237 114.0Q347.49568516742374 120.2 347.49568516742374 131.4V192.0H313.2956851674237V44.0H347.49568516742374V95.39999999999999Q352.69568516742373 88.0 361.69568516742373 83.6Q370.69568516742373 79.19999999999999 381.8956851674237 79.19999999999999Q401.0956851674237 79.19999999999999 412.6956851674237 91.89999999999999Q424.2956851674237 104.6 424.2956851674237 126.8Z M550.2956851674237 144.4H472.8956851674237Q473.6956851674237 154.8 479.59568516742365 160.3Q485.4956851674237 165.8 494.0956851674237 165.8Q506.8956851674237 165.8 511.8956851674237 155.0H548.2956851674237Q545.4956851674237 166.0 538.1956851674238 174.8Q530.8956851674237 183.6 519.8956851674237 188.6Q508.8956851674237 193.6 495.2956851674237 193.6Q478.8956851674237 193.6 466.0956851674237 186.6Q453.2956851674237 179.6 446.0956851674237 166.6Q438.8956851674237 153.6 438.8956851674237 136.2Q438.8956851674237 118.8 445.99568516742374 105.8Q453.0956851674237 92.8 465.8956851674237 85.8Q478.6956851674237 78.8 495.2956851674237 78.8Q511.4956851674237 78.8 524.0956851674237 85.6Q536.6956851674237 92.39999999999999 543.7956851674237 105.0Q550.8956851674237 117.6 550.8956851674237 134.4Q550.8956851674237 139.2 550.2956851674237 144.4ZM515.8956851674237 125.39999999999999Q515.8956851674237 116.6 509.8956851674237 111.39999999999999Q503.8956851674237 106.19999999999999 494.8956851674237 106.19999999999999Q486.2956851674237 106.19999999999999 480.3956851674237 111.19999999999999Q474.4956851674237 116.2 473.0956851674237 125.39999999999999Z M635.6956851674238 79.19999999999999V115.39999999999999H626.2956851674238Q613.4956851674237 115.39999999999999 607.0956851674238 120.89999999999999Q600.6956851674238 126.39999999999999 600.6956851674238 140.2V192.0H566.4956851674237V80.39999999999999H600.6956851674238V99.0Q606.6956851674238 89.8 615.6956851674238 84.5Q624.6956851674238 79.19999999999999 635.6956851674238 79.19999999999999Z M718.2956851674237 78.8Q732.0956851674237 78.8 743.2956851674237 85.8Q754.4956851674237 92.8 760.9956851674237 105.8Q767.4956851674237 118.8 767.4956851674237 136.0Q767.4956851674237 153.2 760.9956851674237 166.3Q754.4956851674237 179.4 743.2956851674237 186.5Q732.0956851674237 193.6 718.2956851674237 193.6Q706.4956851674237 193.6 697.6956851674238 188.89999999999998Q688.8956851674237 184.2 683.8956851674237 176.4V192.0H649.6956851674237V44.0H683.8956851674237V96.19999999999999Q688.6956851674237 88.39999999999999 697.6956851674237 83.6Q706.6956851674237 78.8 718.2956851674237 78.8ZM708.0956851674237 108.6Q697.8956851674237 108.6 690.7956851674237 116.0Q683.6956851674237 123.39999999999999 683.6956851674237 136.2Q683.6956851674237 149.0 690.7956851674237 156.4Q697.8956851674237 163.8 708.0956851674237 163.8Q718.2956851674237 163.8 725.4956851674237 156.3Q732.6956851674237 148.8 732.6956851674237 136.0Q732.6956851674237 123.2 725.5956851674237 115.9Q718.4956851674237 108.6 708.0956851674237 108.6Z M817.2956851674238 44.0V192.0H783.0956851674238V44.0Z M836.4956851674237 50.400000000000006Q836.4956851674237 42.400000000000006 842.1956851674238 37.099999999999994Q847.8956851674237 31.799999999999983 856.8956851674237 31.799999999999983Q865.6956851674237 31.799999999999983 871.3956851674236 37.099999999999994Q877.0956851674237 42.400000000000006 877.0956851674237 50.400000000000006Q877.0956851674237 58.19999999999999 871.3956851674236 63.49999999999999Q865.6956851674237 68.8 856.8956851674237 68.8Q847.8956851674237 68.8 842.1956851674238 63.49999999999999Q836.4956851674237 58.19999999999999 836.4956851674237 50.400000000000006ZM873.8956851674237 80.39999999999999V192.0H839.6956851674237V80.39999999999999Z M890.2956851674237 155.4H924.0956851674238Q924.6956851674237 161.2 929.4956851674237 164.8Q934.2956851674237 168.4 941.2956851674237 168.4Q947.6956851674237 168.4 951.1956851674237 165.9Q954.6956851674237 163.4 954.6956851674237 159.4Q954.6956851674237 154.6 949.6956851674237 152.3Q944.6956851674237 150.0 933.4956851674237 147.2Q921.4956851674237 144.4 913.4956851674237 141.3Q905.4956851674237 138.2 899.6956851674238 131.5Q893.8956851674237 124.8 893.8956851674237 113.39999999999999Q893.8956851674237 103.8 899.1956851674238 95.9Q904.4956851674237 88.0 914.7956851674237 83.4Q925.0956851674238 78.8 939.2956851674237 78.8Q960.2956851674237 78.8 972.3956851674237 89.19999999999999Q984.4956851674237 99.6 986.2956851674237 116.8H954.6956851674237Q953.8956851674237 111.0 949.5956851674237 107.6Q945.2956851674237 104.19999999999999 938.2956851674237 104.19999999999999Q932.2956851674237 104.19999999999999 929.0956851674237 106.5Q925.8956851674237 108.8 925.8956851674237 112.8Q925.8956851674237 117.6 930.9956851674237 120.0Q936.0956851674238 122.39999999999999 946.8956851674237 124.8Q959.2956851674237 128.0 967.0956851674237 131.1Q974.8956851674237 134.2 980.7956851674237 141.1Q986.6956851674238 148.0 986.8956851674237 159.6Q986.8956851674237 169.4 981.3956851674237 177.10000000000002Q975.8956851674237 184.8 965.5956851674237 189.2Q955.2956851674237 193.6 941.6956851674237 193.6Q927.0956851674238 193.6 915.6956851674238 188.6Q904.2956851674237 183.6 897.6956851674238 174.89999999999998Q891.0956851674238 166.2 890.2956851674237 155.4Z M999.4956851674237 155.4H1033.2956851674237Q1033.8956851674238 161.2 1038.6956851674238 164.8Q1043.4956851674237 168.4 1050.4956851674237 168.4Q1056.8956851674238 168.4 1060.3956851674238 165.9Q1063.8956851674238 163.4 1063.8956851674238 159.4Q1063.8956851674238 154.6 1058.8956851674238 152.3Q1053.8956851674238 150.0 1042.6956851674238 147.2Q1030.6956851674238 144.4 1022.6956851674238 141.3Q1014.6956851674238 138.2 1008.8956851674238 131.5Q1003.0956851674238 124.8 1003.0956851674238 113.39999999999999Q1003.0956851674238 103.8 1008.3956851674238 95.9Q1013.6956851674238 88.0 1023.9956851674237 83.4Q1034.2956851674237 78.8 1048.4956851674237 78.8Q1069.4956851674237 78.8 1081.5956851674237 89.19999999999999Q1093.6956851674238 99.6 1095.4956851674237 116.8H1063.8956851674238Q1063.0956851674237 111.0 1058.7956851674237 107.6Q1054.4956851674237 104.19999999999999 1047.4956851674237 104.19999999999999Q1041.4956851674237 104.19999999999999 1038.2956851674237 106.5Q1035.0956851674237 108.8 1035.0956851674237 112.8Q1035.0956851674237 117.6 1040.1956851674236 120.0Q1045.2956851674237 122.39999999999999 1056.0956851674237 124.8Q1068.4956851674237 128.0 1076.2956851674237 131.1Q1084.0956851674237 134.2 1089.9956851674237 141.1Q1095.8956851674238 148.0 1096.0956851674237 159.6Q1096.0956851674237 169.4 1090.5956851674237 177.10000000000002Q1085.0956851674237 184.8 1074.7956851674237 189.2Q1064.4956851674237 193.6 1050.8956851674238 193.6Q1036.2956851674237 193.6 1024.8956851674238 188.6Q1013.4956851674237 183.6 1006.8956851674238 174.89999999999998Q1000.2956851674238 166.2 999.4956851674237 155.4Z"/></svg></span><span class="tag">Admin</span>
+    <span class="grow"></span>
+    <a class="btn small" id="course-link" target="_blank" rel="noopener">Open course ↗</a>
+    <button class="btn small" id="signout" type="button">Sign out</button>
+  </header>
+  <main class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Creator course</div>
+        <h1>Creators</h1>
+        <p>Everyone with a personal code. Pause a creator and their code stops working at once.</p>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="refresh" type="button">Refresh</button>
+        <button class="btn primary" id="add" type="button">+ Add creator</button>
+      </div>
+    </div>
+    <section class="stats" id="stats"></section>
+    <div class="tools">
+      <div class="search"><input id="q" type="search" placeholder="Search name, contact or code" aria-label="Search creators"></div>
+      <div class="chips" id="chips"></div>
+      <select id="sort" aria-label="Sort creators">
+        <option value="new">Newest first</option>
+        <option value="seen">Last seen</option>
+        <option value="progress">Most progress</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<dialog id="dlg-form"><form class="dlg" id="creator-form" method="dialog" autocomplete="off">
+  <h2 id="form-title">Add creator</h2>
+  <p id="form-sub">They get a personal code for the course.</p>
+  <div class="field"><label class="eyebrow" for="f-name">Name</label><input id="f-name" maxlength="80" required></div>
+  <div class="field"><label class="eyebrow" for="f-contact">Contact</label><input id="f-contact" maxlength="120" placeholder="@instagram, WhatsApp or email"><small>Optional. Only you see it.</small></div>
+  <div class="field"><label class="eyebrow" for="f-note">Note</label><textarea id="f-note" maxlength="400" placeholder="Recruiter, niche, anything you want to remember"></textarea></div>
+  <p class="error" id="form-error" role="alert"></p>
+  <div class="dlg-acts"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit" id="form-save">Add creator</button></div>
+</form></dialog>
+
+<dialog id="dlg-code"><div class="dlg">
+  <h2 id="code-title"></h2>
+  <p id="code-sub"></p>
+  <div class="bigcode"><span id="code-value"></span><button class="icon-btn" type="button" id="code-copy" aria-label="Copy the code"></button></div>
+  <div class="eyebrow" style="margin-bottom:6px">Message to send</div>
+  <p class="invite" id="code-invite"></p>
+  <div class="dlg-acts"><button class="btn" type="button" data-close>Done</button><button class="btn primary" type="button" id="invite-copy">Copy message</button></div>
+</div></dialog>
+
+<dialog id="dlg-confirm"><div class="dlg">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-text"></p>
+  <div class="dlg-acts"><button class="btn" type="button" data-close>Cancel</button><button class="btn danger" type="button" id="confirm-ok"></button></div>
+</div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const API = '/api', KEY_NAME = 'herbliss-creator-admin-key';
+const COURSE_URL = new URL('./', location.href).href;
+const $ = id => document.getElementById(id);
+const COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+let key = '', creators = [], lessons = [], serverNow = Date.now(), skew = 0;
+let filter = 'all', open = {}, editing = null;
+
+// Build elements without ever treating a creator's text as HTML.
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const k in props || {}) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v;
+    else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  kids.flat().forEach(c => { if (c != null && c !== false) n.append(c); });
+  return n;
+}
+function api(action, data) {
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: action, key: key }, data)) })
+    .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(r => { if (r.ok === false && r.error === 'forbidden') { signOut('Wrong password.'); throw new Error('forbidden'); } return r; });
+}
+let toastTimer;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2600); }
+function copy(textValue, msg) {
+  const done = () => toast(msg || 'Copied');
+  const fallback = () => { const a = el('textarea', { style: 'position:fixed;opacity:0' }); a.value = textValue; document.body.append(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) { toast("Couldn't copy"); } a.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(textValue).then(done, fallback); else fallback();
+}
+const doneCount = c => lessons.filter(l => c.done[l.id]).length;
+const firstName = n => n.trim().split(/\s+/)[0];
+const invite = c => 'Hi ' + firstName(c.name) + ', welcome to the Herbliss Creator Course.\n\nOpen: ' + COURSE_URL + '\nYour personal code: ' + c.code + '\n\nThe code is only for you, so please keep it to yourself.';
+function ago(iso) {
+  if (!iso) return 'Never';
+  const s = Math.max(0, (Date.now() + skew - Date.parse(iso)) / 1000);
+  if (s < 90) return 'Just now';
+  if (s < 3600) return Math.round(s / 60) + ' min ago';
+  if (s < 86400) return Math.round(s / 3600) + ' h ago';
+  if (s < 86400 * 30) return Math.round(s / 86400) + ' d ago';
+  return new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+}
+const day = iso => iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '';
+
+// ---------- sign in ----------
+function signOut(msg) {
+  key = ''; creators = [];
+  try { sessionStorage.removeItem(KEY_NAME); localStorage.removeItem(KEY_NAME); } catch (e) {}
+  $('app').hidden = true; $('gate').hidden = false; $('list').replaceChildren();
+  $('key').value = ''; $('gate-error').textContent = msg || ''; $('gate-btn').disabled = false; $('key').focus();
+}
+function load(quiet) {
+  return api('admin.list').then(r => {
+    if (!r.ok) throw new Error(r.error);
+    creators = r.creators; lessons = r.lessons; skew = Date.parse(r.now) - Date.now();
+    $('gate').hidden = true; $('app').hidden = false; render();
+    if (!quiet) toast('Up to date');
+  });
+}
+$('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  key = $('key').value; $('gate-btn').disabled = true; $('gate-error').textContent = '';
+  load(true).then(() => {
+    try { ($('keep').checked ? localStorage : sessionStorage).setItem(KEY_NAME, key); } catch (x) {}
+    $('key').value = '';
+  }).catch(err => { if (err.message !== 'forbidden') { $('gate-btn').disabled = false; $('gate-error').textContent = "Can't reach the creator list right now. Try again."; } });
+});
+$('signout').addEventListener('click', () => signOut(''));
+$('refresh').addEventListener('click', () => load(false).catch(() => toast("Couldn't refresh")));
+$('course-link').href = COURSE_URL;
+
+// ---------- the list ----------
+const FILTERS = [
+  ['all', 'All', () => true],
+  ['active', 'Active', c => c.status === 'active'],
+  ['paused', 'Paused', c => c.status === 'paused'],
+  ['never', 'Never logged in', c => !c.firstLoginAt],
+  ['finished', 'Finished', c => lessons.length > 0 && doneCount(c) === lessons.length]
+];
+function render() {
+  const total = creators.length, week = Date.now() + skew - 7 * 86400e3;
+  const active = creators.filter(c => c.status === 'active').length;
+  const recent = creators.filter(c => c.lastSeenAt && Date.parse(c.lastSeenAt) > week).length;
+  const finished = creators.filter(c => lessons.length && doneCount(c) === lessons.length).length;
+  const avg = total && lessons.length ? Math.round(creators.reduce((n, c) => n + doneCount(c), 0) / (total * lessons.length) * 100) : 0;
+  const stat = (label, value, sub) => el('div', { class: 'stat' }, el('div', { class: 'eyebrow', text: label }), el('b', { text: value }), el('small', { text: sub }));
+  $('stats').replaceChildren(
+    stat('Creators', String(total), active + ' active · ' + (total - active) + ' paused'),
+    stat('Seen in the last 7 days', String(recent), total ? Math.round(recent / total * 100) + '% of all creators' : 'No creators yet'),
+    stat('Finished the course', String(finished), 'All ' + lessons.length + ' lessons done'),
+    stat('Average progress', avg + '%', 'Across every creator'));
+  $('chips').replaceChildren(...FILTERS.map(f => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(filter === f[0]), onclick: () => { filter = f[0]; render(); } },
+    f[1], el('b', { text: String(creators.filter(f[2]).length) }))));
+
+  const q = $('q').value.trim().toLowerCase(), test = FILTERS.find(f => f[0] === filter)[2];
+  let rows = creators.filter(c => test(c) && (!q || (c.name + ' ' + c.contact + ' ' + c.code + ' ' + c.note).toLowerCase().includes(q)));
+  const sort = $('sort').value;
+  rows.sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name)
+    : sort === 'progress' ? doneCount(b) - doneCount(a)
+    : sort === 'seen' ? (b.lastSeenAt || '').localeCompare(a.lastSeenAt || '')
+    : (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+  const list = $('list');
+  if (!total) return list.replaceChildren(el('div', { class: 'empty' }, el('b', { text: 'No creators yet' }), 'Add your first creator to get their personal code.', el('div', {}, el('button', { class: 'btn primary', type: 'button', onclick: () => openForm(null) }, '+ Add creator'))));
+  if (!rows.length) return list.replaceChildren(el('div', { class: 'empty' }, el('b', { text: 'Nobody matches' }), 'Try another search or filter.'));
+  const head = el('div', { class: 'cols list-head eyebrow' }, ...['Creator', 'Code', 'Status', 'Progress', 'Last seen', ''].map(t => el('span', { text: t })));
+  list.replaceChildren(head, ...rows.map(row));
+}
+function row(c) {
+  const n = doneCount(c), pct = lessons.length ? Math.round(n / lessons.length * 100) : 0, isOpen = !!open[c.id];
+  const lab = t => el('span', { class: 'label', text: t });
+  const main = el('div', { class: 'cols row-main' },
+    el('button', { class: 'who', type: 'button', 'aria-expanded': String(isOpen), title: 'Show lessons and details', onclick: () => { open[c.id] = !isOpen; render(); } },
+      el('span', { class: 'avatar', text: (c.name.trim()[0] || '?').toUpperCase() }),
+      el('span', { class: 'who-text' }, el('b', { text: c.name }), el('small', { text: c.contact || 'No contact saved' }))),
+    el('div', {}, lab('Code'), el('div', { class: 'code' }, el('span', { text: c.code }), icon('Copy the code of ' + c.name, () => copy(c.code, 'Code copied')))),
+    el('div', {}, lab('Status'), el('span', { class: 'pill ' + c.status, text: c.status === 'active' ? 'Active' : 'Paused' })),
+    el('div', {}, lab('Progress'), el('div', { class: 'prog', title: pct + '%' }, el('i', {}, el('u', { style: 'width:' + pct + '%' })), el('span', { text: n + '/' + lessons.length }))),
+    el('div', {}, lab('Last seen'), el('span', { class: 'seen' + (c.lastSeenAt ? '' : ' never'), text: ago(c.lastSeenAt) })),
+    el('div', { class: 'acts' },
+      el('button', { class: 'btn small', type: 'button', onclick: () => copy(invite(c), 'Invite message copied') }, 'Copy invite'),
+      el('button', { class: 'btn small', type: 'button', onclick: () => setStatus(c, c.status === 'active' ? 'paused' : 'active') }, c.status === 'active' ? 'Pause' : 'Resume')));
+  return el('div', { class: 'row' }, main, isOpen && detail(c));
+}
+function icon(label, fn) { const b = el('button', { class: 'icon-btn', type: 'button', 'aria-label': label, title: 'Copy', onclick: fn }); b.innerHTML = COPY; return b; }
+function detail(c) {
+  const mods = [];
+  lessons.forEach(l => { let m = mods.find(x => x.title === l.module); if (!m) mods.push(m = { title: l.module, items: [] }); m.items.push(l); });
+  const last = lessons.find(l => l.id === c.lastLesson);
+  const meta = (k, v) => el('span', {}, k + ' ', el('b', { text: v }));
+  return el('div', { class: 'detail' },
+    el('div', { class: 'detail-meta' },
+      meta('Added', day(c.createdAt) || '—'), meta('First login', c.firstLoginAt ? day(c.firstLoginAt) : 'Not yet'),
+      meta('Logins', String(c.logins)), meta('Last lesson opened', last ? last.title : '—')),
+    c.note && el('p', { class: 'note', text: c.note }),
+    el('div', { class: 'mods' }, ...mods.map(m => el('div', { class: 'mod' },
+      el('h3', {}, m.title, el('span', { text: m.items.filter(l => c.done[l.id]).length + '/' + m.items.length })),
+      ...m.items.map(l => el('div', { class: 'les' + (c.done[l.id] ? ' done' : '') }, el('i', { text: c.done[l.id] ? '✓' : '' }), el('span', { text: l.title }), c.done[l.id] && el('time', { text: day(c.done[l.id]) })))))),
+    el('div', { class: 'detail-acts' },
+      el('button', { class: 'btn small', type: 'button', onclick: () => openForm(c) }, 'Edit details'),
+      el('button', { class: 'btn small', type: 'button', onclick: () => confirmBox('Give ' + c.name + ' a new code?', 'Their current code stops working at once. Their progress is kept. You will need to send them the new code.', 'New code', () => api('admin.reset', { id: c.id }).then(r => { if (!r.ok) throw 0; put(r.creator); showCode(r.creator, 'New code for ' + r.creator.name, 'The old code no longer works.'); })) }, 'New code'),
+      el('button', { class: 'btn small danger', type: 'button', onclick: () => confirmBox('Remove ' + c.name + '?', 'Their code stops working and their progress is deleted. This cannot be undone. To keep the progress, pause them instead.', 'Remove creator', () => api('admin.remove', { id: c.id }).then(r => { if (!r.ok) throw 0; creators = creators.filter(x => x.id !== c.id); render(); toast(c.name + ' removed'); })) }, 'Remove')));
+}
+function put(c) { const i = creators.findIndex(x => x.id === c.id); if (i < 0) creators.push(c); else creators[i] = c; render(); }
+function setStatus(c, status) {
+  api('admin.update', { id: c.id, status: status }).then(r => { if (!r.ok) throw 0; put(r.creator); toast(status === 'paused' ? c.name + ' paused. Their code no longer works.' : c.name + ' is active again'); })
+    .catch(e => { if (e.message !== 'forbidden') toast("Couldn't save that. Try again."); });
+}
+$('q').addEventListener('input', render);
+$('sort').addEventListener('change', render);
+
+// ---------- dialogs ----------
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+function openForm(c) {
+  editing = c;
+  $('form-title').textContent = c ? 'Edit ' + c.name : 'Add creator';
+  $('form-sub').textContent = c ? 'Their code and progress stay the same.' : 'They get a personal code for the course.';
+  $('form-save').textContent = c ? 'Save' : 'Add creator';
+  $('f-name').value = c ? c.name : ''; $('f-contact').value = c ? c.contact : ''; $('f-note').value = c ? c.note : '';
+  $('form-error').textContent = ''; $('form-save').disabled = false;
+  $('dlg-form').showModal(); $('f-name').focus();
+}
+$('add').addEventListener('click', () => openForm(null));
+$('creator-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const data = { name: $('f-name').value, contact: $('f-contact').value, note: $('f-note').value };
+  if (!data.name.trim()) { $('form-error').textContent = 'Give the creator a name.'; return; }
+  $('form-save').disabled = true;
+  (editing ? api('admin.update', Object.assign({ id: editing.id }, data)) : api('admin.add', data)).then(r => {
+    if (!r.ok) throw new Error(r.error);
+    $('dlg-form').close(); put(r.creator);
+    if (editing) toast('Saved'); else showCode(r.creator, r.creator.name + ' is in', 'Send them this code. It works right away.');
+  }).catch(err => { $('form-save').disabled = false; if (err.message !== 'forbidden') $('form-error').textContent = "Couldn't save that. Try again."; else $('dlg-form').close(); });
+});
+function showCode(c, title, sub) {
+  $('code-title').textContent = title; $('code-sub').textContent = sub;
+  $('code-value').textContent = c.code; $('code-invite').textContent = invite(c);
+  $('code-copy').innerHTML = COPY;
+  $('code-copy').onclick = () => copy(c.code, 'Code copied');
+  $('invite-copy').onclick = () => copy(invite(c), 'Invite message copied');
+  $('dlg-code').showModal();
+}
+function confirmBox(title, textValue, okLabel, run) {
+  $('confirm-title').textContent = title; $('confirm-text').textContent = textValue;
+  const ok = $('confirm-ok'); ok.textContent = okLabel; ok.disabled = false;
+  ok.onclick = () => { ok.disabled = true; run().then(() => $('dlg-confirm').close()).catch(e => { $('dlg-confirm').close(); if (!e || e.message !== 'forbidden') toast("That didn't go through. Try again."); }); };
+  $('dlg-confirm').showModal();
+}
+
+// ---------- start ----------
+let lastLoad = 0;
+window.addEventListener('focus', () => { if (key && Date.now() - lastLoad > 30000) { lastLoad = Date.now(); load(true).catch(() => {}); } });
+try { key = sessionStorage.getItem(KEY_NAME) || localStorage.getItem(KEY_NAME) || ''; } catch (e) {}
+if (key) { lastLoad = Date.now(); load(true).catch(err => { if (err.message !== 'forbidden') { $('gate-error').textContent = "Can't reach the creator list right now. Try again."; } }); } else $('key').focus();
+</script>
+</body>
+</html>
