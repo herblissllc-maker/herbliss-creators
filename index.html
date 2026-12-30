@@ -189,6 +189,72 @@ button:focus-visible{outline:2px solid var(--ginger);outline-offset:2px}
 .hb-big span{display:block;margin-top:10px;font-size:18px;font-weight:600;letter-spacing:-.2px}
 .hb-big small{display:block;margin-top:12px;font-size:13.5px;line-height:1.5;color:rgba(249,244,235,.72)}
 .hb-note{margin:16px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.hb-prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:6px 2px 10px}
+.hb-prize{position:relative;padding:12px 12px 18px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 12px 30px rgba(16,47,28,.1);transform:rotate(-1.6deg);transition:transform .25s cubic-bezier(.3,.9,.3,1),box-shadow .25s}
+.hb-prize:nth-child(2){transform:rotate(1.3deg) translateY(8px)}
+.hb-prize:nth-child(3){transform:rotate(-.7deg) translateY(2px)}
+.hb-prize:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(16,47,28,.16)}
+.hb-prize-art{position:relative;height:132px;display:grid;place-items:center;border-radius:13px;overflow:hidden;color:var(--cream);background:radial-gradient(120% 110% at 50% 100%,#2a6045 0%,var(--forest) 55%,var(--deep) 100%)}
+.hb-prize-art::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20600%22%20role%3D%22img%22%20aria-label%3D%22herbliss%22%3E%3Ctitle%3Eherbliss%3C/title%3E%3Cg%20transform%3D%22translate%28300.00%2C404.06%29%20scale%281.6339%29%22%3E%3Cdefs%3E%3Cmask%20id%3D%22mmk%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%22-200%22%20y%3D%22-200%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20x%3D%22-200%22%20y%3D%22-200%22%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M0.0%2C0.0%20C-40.0%2C-34.0%20-46.0%2C-98.0%200.0%2C-130.0%20C46.0%2C-98.0%2040.0%2C-34.0%200.0%2C0.0Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%2214%22%20stroke-linejoin%3D%22round%22/%3E%3C/mask%3E%3C/defs%3E%3Cpath%20mask%3D%22url%28%23mmk%29%22%20fill%3D%22%23F9F4EB%22%20fill-rule%3D%22evenodd%22%20d%3D%22M-6.0%2C-2.0%20C-48.52%2C13.17%20-98.77%2C-9.88%20-102.82%2C-57.9%20C-59.21%2C-78.4%20-14.12%2C-46.41%20-6.0%2C-2.0ZM6.0%2C-2.0%20C14.12%2C-46.41%2059.21%2C-78.4%20102.82%2C-57.9%20C98.77%2C-9.88%2048.52%2C13.17%206.0%2C-2.0ZM-14.94%2C-7.16%20C-41.69%2C-18.45%20-67.47%2C-34.16%20-83.46%2C-46.72%20C-64.59%2C-39.15%20-38.09%2C-24.68%20-14.94%2C-7.16ZM14.94%2C-7.16%20C38.09%2C-24.68%2064.59%2C-39.15%2083.46%2C-46.72%20C67.47%2C-34.16%2041.69%2C-18.45%2014.94%2C-7.16Z%22/%3E%3Cpath%20fill%3D%22%23F9F4EB%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0.0%2C0.0%20C-40.0%2C-34.0%20-46.0%2C-98.0%200.0%2C-130.0%20C46.0%2C-98.0%2040.0%2C-34.0%200.0%2C0.0ZM0.0%2C-12.0%20C-3.6%2C-45.5%20-2.88%2C-80.6%200.0%2C-104.0%20C2.88%2C-80.6%203.6%2C-45.5%200.0%2C-12.0Z%22/%3E%3C/g%3E%3C/svg%3E") 6px 4px/46px 46px;opacity:.07}
+.hb-prize-art svg{position:relative;width:auto;height:62%;max-width:80%}
+.hb-ladder{position:relative;margin:4px 0 0;padding:0;list-style:none}
+.hb-ladder::before{content:"";position:absolute;left:15px;top:14px;bottom:44px;width:2px;background:linear-gradient(180deg,rgba(25,62,41,.16),var(--forest) 70%,var(--ginger))}
+.hb-ladder li{position:relative;padding:0 0 14px 46px}
+.hb-ladder li::before{content:"";position:absolute;left:8px;top:28px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:3px solid var(--forest);background:var(--cream)}
+.hb-ladder li.start{padding-bottom:16px;font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:1.8px;line-height:28px;text-transform:uppercase;color:var(--muted)}
+.hb-ladder li.start::before{top:7px;left:10px;width:12px;height:12px;border-width:2px;border-color:rgba(25,62,41,.4)}
+.hb-ladder li.top::before{left:5px;top:36px;width:22px;height:22px;border-color:var(--ginger);background:var(--ginger);box-shadow:0 0 0 5px rgba(235,146,42,.2)}
+.hb-rung{display:grid;grid-template-columns:104px 1fr 76px;align-items:center;gap:18px;padding:14px 14px 14px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 6px 18px rgba(16,47,28,.05)}
+.hb-rung-at b{display:block;font-size:34px;font-weight:700;letter-spacing:-1.2px;line-height:1;color:var(--ginger-ink)}
+.hb-rung-at small{display:block;margin-top:5px;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.hb-rung-what small{display:block;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.hb-rung-what b{display:block;margin-top:4px;font-size:18px;font-weight:700;letter-spacing:-.3px;line-height:1.2;color:var(--ink)}
+.hb-rung-what p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--text)}
+.hb-rung-art{position:relative;width:76px;height:76px;display:grid;place-items:center;border-radius:14px;overflow:hidden;color:var(--cream);background:radial-gradient(120% 110% at 50% 100%,#2a6045 0%,var(--forest) 55%,var(--deep) 100%)}
+.hb-rung-art svg{width:72%;height:auto}
+.hb-rung-art svg .a{stroke:var(--ginger)}
+.hb-ladder li:nth-child(3) .hb-rung-at b{font-size:38px}
+.hb-ladder li:nth-child(4) .hb-rung-at b{font-size:42px}
+.hb-ladder li.top .hb-rung{padding:20px 18px 20px 22px;border-color:transparent;color:var(--cream);background:linear-gradient(135deg,#225238 0%,var(--forest) 50%,var(--deep) 100%);box-shadow:0 14px 34px rgba(16,47,28,.24)}
+.hb-ladder li.top .hb-rung-at b{font-size:46px;color:var(--ginger)}
+.hb-ladder li.top .hb-rung-at small,.hb-ladder li.top .hb-rung-what small{color:rgba(249,244,235,.66)}
+.hb-ladder li.top .hb-rung-what b{font-size:22px;color:var(--cream)}
+.hb-ladder li.top .hb-rung-what p{color:rgba(249,244,235,.8)}
+.hb-ladder li.top .hb-rung-art{width:88px;height:88px;background:rgba(249,244,235,.1)}
+.hb-ladder+.hb-note{margin:2px 0 30px 46px}
+.hb-prize-art svg .a{stroke:var(--ginger)}
+.hb-prize-art em{position:absolute;top:10px;right:-30px;width:110px;padding:3px 0;transform:rotate(38deg);background:var(--ginger);color:var(--deep);font-family:"Space Mono",monospace;font-size:8.5px;font-style:normal;font-weight:700;letter-spacing:1.6px;text-align:center;text-transform:uppercase}
+.hb-prize small{display:block;margin:14px 6px 0;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ginger-ink)}
+.hb-prize b{display:block;margin:5px 6px 0;font-size:19px;font-weight:700;letter-spacing:-.4px;line-height:1.15;color:var(--ink)}
+.hb-prize p{margin:7px 6px 0;font-size:13px;line-height:1.5;color:var(--text)}
+.hb-ticket{position:relative;display:grid;grid-template-columns:1fr 148px;border-radius:22px;color:var(--cream);background:linear-gradient(135deg,#225238 0%,var(--forest) 45%,var(--deep) 100%);box-shadow:0 18px 46px rgba(16,47,28,.26)}
+.hb-ticket-main{position:relative;padding:24px 28px 24px;overflow:hidden;border-radius:22px 0 0 22px}
+.hb-ticket-main::before{content:"";position:absolute;right:-50px;bottom:-110px;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,rgba(235,146,42,.42) 0%,rgba(235,146,42,.16) 45%,transparent 68%)}
+.hb-ticket-main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;opacity:.16;background:repeating-radial-gradient(circle at 12px -6px,transparent 0 11px,var(--cream) 11px 12.5px,transparent 12.5px 24px) 0 0/24px 34px}
+.hb-ticket-main>*{position:relative}
+.hb-ticket-top{display:flex;justify-content:space-between;gap:12px;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(249,244,235,.66)}
+.hb-ticket-top span:first-child{color:var(--ginger)}
+.hb-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;margin-top:18px}
+.hb-route b{display:block;font-size:54px;font-weight:700;letter-spacing:-2px;line-height:1}
+.hb-route small{display:block;margin-top:6px;font-size:12.5px;color:rgba(249,244,235,.72)}
+.hb-route>div:last-child{text-align:right}
+.hb-route-line{position:relative;height:2px;background:repeating-linear-gradient(90deg,rgba(249,244,235,.5) 0 7px,transparent 7px 14px)}
+.hb-route-line svg{position:absolute;top:50%;left:0;width:26px;height:26px;margin:-13px 0 0 -13px;color:var(--ginger);transform:rotate(90deg);animation:hb-fly 5.5s cubic-bezier(.45,.05,.3,1) infinite}
+@keyframes hb-fly{0%{left:0;opacity:0}8%{opacity:1}80%{left:100%;opacity:1}90%,100%{left:100%;opacity:0}}
+.hb-ticket-rows{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:22px}
+.hb-ticket-rows small{display:block;font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:rgba(249,244,235,.58)}
+.hb-ticket-rows span{display:block;margin-top:4px;font-size:15.5px;font-weight:600;letter-spacing:-.1px}
+.hb-seats{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px}
+.hb-seats i{width:30px;height:30px;display:grid;place-items:center;border:1.5px dashed rgba(249,244,235,.42);border-radius:8px 8px 4px 4px;font-family:"Space Mono",monospace;font-size:10px;font-style:normal;color:rgba(249,244,235,.7)}
+.hb-seats span{margin-left:8px;font-size:13px;color:rgba(249,244,235,.78)}
+.hb-ticket-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:22px 14px;border-left:2px dashed rgba(249,244,235,.34);text-align:center}
+.hb-ticket-stub::before,.hb-ticket-stub::after{content:"";position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;background:var(--cream)}
+.hb-ticket-stub::before{top:-11px}
+.hb-ticket-stub::after{bottom:-11px}
+.hb-ticket-stub small{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(249,244,235,.68)}
+.hb-ticket-stub b{font-size:76px;font-weight:700;letter-spacing:-3px;line-height:.95;color:var(--ginger)}
+.hb-barcode{width:92px;height:30px;margin-top:14px;opacity:.75;background:repeating-linear-gradient(90deg,var(--cream) 0 2px,transparent 2px 4px,var(--cream) 4px 5px,transparent 5px 9px,var(--cream) 9px 12px,transparent 12px 14px)}
+@media (prefers-reduced-motion:reduce){.hb-route-line svg{animation:none;left:50%}.hb-prize{transition:none}}
 .hb-confirm{margin-top:46px;padding:26px 28px;border:1px solid var(--line);border-radius:20px;background:var(--card);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .hb-confirm p{margin:0;max-width:44ch;font-size:14.5px;line-height:1.5;color:var(--text)}
 .hb-confirm p b{display:block;margin-bottom:3px;font-size:17px;color:var(--ink);letter-spacing:-.2px}
@@ -202,6 +268,31 @@ button:focus-visible{outline:2px solid var(--ginger);outline-offset:2px}
   .hb-sec{grid-template-columns:1fr;margin-top:34px;padding-top:24px}
   .hb-cards,.hb-two{grid-template-columns:1fr}
   .hb-tri span{font-size:13.5px;min-height:56px;padding:10px 6px}
+  .hb-ladder li{padding-left:36px}
+  .hb-ladder::before{left:11px}
+  .hb-ladder li::before{left:4px}
+  .hb-ladder li.start::before{left:6px}
+  .hb-ladder li.top::before{left:1px}
+  .hb-rung{grid-template-columns:74px 1fr;gap:12px;padding:14px}
+  .hb-rung-art,.hb-ladder li.top .hb-rung-art{display:none}
+  .hb-rung-at b,.hb-ladder li:nth-child(3) .hb-rung-at b,.hb-ladder li:nth-child(4) .hb-rung-at b{font-size:28px}
+  .hb-ladder li.top .hb-rung{padding:16px 14px}
+  .hb-ladder li.top .hb-rung-at b{font-size:30px}
+  .hb-ladder li.top .hb-rung-what b{font-size:19px}
+  .hb-ladder+.hb-note{margin-left:36px}
+  .hb-prizes{grid-template-columns:1fr;gap:14px}
+  .hb-prize,.hb-prize:nth-child(2),.hb-prize:nth-child(3){transform:none}
+  .hb-prize-art{height:150px}
+  .hb-prize-art svg{width:44%}
+  .hb-ticket{grid-template-columns:1fr}
+  .hb-ticket-main{padding:22px 20px 26px;border-radius:22px 22px 0 0}
+  .hb-route{gap:12px}
+  .hb-route b{font-size:40px;letter-spacing:-1.4px}
+  .hb-ticket-stub{flex-direction:row;gap:12px;padding:16px 20px;border-left:0;border-top:2px dashed rgba(249,244,235,.34)}
+  .hb-ticket-stub::before{top:-12px;left:-11px}
+  .hb-ticket-stub::after{top:-12px;bottom:auto;left:auto;right:-11px}
+  .hb-ticket-stub b{font-size:44px;letter-spacing:-1.5px}
+  .hb-barcode{margin:0 0 0 auto}
   .hb-big{padding:24px 22px}
   .hb-big b{font-size:48px;letter-spacing:-1.6px}
   .hb-confirm{padding:22px 20px}
@@ -301,6 +392,14 @@ function current() {
 function go(i) { location.hash = '#/' + flat[i].id; }
 const LOCK = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
+const SVG = '<svg viewBox="0 0 126 84" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const ART = {
+  laptop: SVG + '<rect x="27" y="8" width="72" height="47" rx="5"/><path d="M13 63h100l-5.5 9a4 4 0 0 1-3.4 2H21.9a4 4 0 0 1-3.4-2z"/><path class="a" d="M57 23v17l14-8.500z"/></svg>',
+  phone: SVG + '<rect x="45" y="4" width="36" height="76" rx="9"/><path d="M57 11.500h12"/><circle class="a" cx="63" cy="42" r="10"/><path class="a" d="M63 37.500v9M58.500 42h9"/></svg>',
+  spark: SVG + '<path d="M56 12c2.500 17 10 25 27 28-17 3-24.500 11-27 28-2.500-17-10-25-27-28 17-3 24.500-11 27-28z"/><path class="a" d="M95 10c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11zM97 52c.700 5 3 7 8 8-5 1-7.300 3-8 8-.700-5-3-7-8-8 5-1 7.300-3 8-8z"/></svg>',
+  profiles: SVG +'<circle class="a" cx="44" cy="42" r="23"/><circle cx="44" cy="36" r="7.500"/><path d="M30 57c2-8.500 7.500-12 14-12s12 3.500 14 12"/><circle class="a" cx="84" cy="42" r="23"/><circle cx="84" cy="36" r="7.500"/><path d="M70 57c2-8.500 7.500-12 14-12s12 3.500 14 12"/></svg>'
+};
+const PLANE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></svg>';
 function briefHtml(b) {
   const list = items => '<ul>' + items.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>';
   const col = c => '<div class="hb-col' + (c.tone ? ' ' + esc(c.tone) : '') + '"><div class="hb-h">' + esc(c.h) + '</div>' + list(c.items) + '</div>';
@@ -317,6 +416,21 @@ function briefHtml(b) {
     if (x.t === 'chips') return head(x) + '<div class="hb-chips">' + x.items.map(s => '<span>' + esc(s) + '</span>').join('') + '</div>';
     if (x.t === 'steps') return '<ol class="hb-steps">' + x.items.map(s => '<li><b>' + esc(s.h) + '</b><p>' + esc(s.p) + '</p></li>').join('') + '</ol>';
     if (x.t === 'big') return '<div class="hb-big"><b>' + esc(x.value) + '</b><span>' + esc(x.label) + '</span>' + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</div>';
+    if (x.t === 'prizes') return head(x) + '<div class="hb-prizes">' + x.items.map(p => '<div class="hb-prize"><div class="hb-prize-art">' + (ART[p.art] || '') + '<em>Giveaway</em></div>' +
+      '<small>' + esc(p.award) + '</small><b>' + esc(p.name) + '</b><p>' + esc(p.line) + '</p></div>').join('') + '</div>';
+    if (x.t === 'ladder') return head(x) + '<ol class="hb-ladder">' + (x.start ? '<li class="start">' + esc(x.start) + '</li>' : '') +
+      x.items.map(r => '<li' + (r.top ? ' class="top"' : '') + '><div class="hb-rung"><div class="hb-rung-at"><b>' + esc(r.at) + '</b><small>' + esc(x.unit || '') + '</small></div>' +
+        '<div class="hb-rung-what"><small>' + esc(r.level) + '</small><b>' + esc(r.name) + '</b>' + (r.line ? '<p>' + esc(r.line) + '</p>' : '') + '</div>' +
+        '<div class="hb-rung-art">' + (ART[r.art] || '') + '</div></div></li>').join('') + '</ol>' + (x.note ? '<p class="hb-note">' + esc(x.note) + '</p>' : '');
+    if (x.t === 'ticket') {
+      let seats = ''; for (let i = 1; i <= (x.seats || 0); i++) seats += '<i>' + (i < 10 ? '0' : '') + i + '</i>';
+      return head(x) + '<div class="hb-ticket"><div class="hb-ticket-main">' +
+        '<div class="hb-ticket-top"><span>' + esc(x.kicker) + '</span><span>' + esc(x.trip) + '</span></div>' +
+        '<div class="hb-route"><div><b>' + esc(x.from[0]) + '</b><small>' + esc(x.from[1]) + '</small></div><div class="hb-route-line">' + PLANE + '</div><div><b>' + esc(x.to[0]) + '</b><small>' + esc(x.to[1]) + '</small></div></div>' +
+        '<div class="hb-ticket-rows">' + x.rows.map(r => '<div><small>' + esc(r[0]) + '</small><span>' + esc(r[1]) + '</span></div>').join('') + '</div>' +
+        (seats ? '<div class="hb-seats">' + seats + '<span>' + esc(x.seatline || '') + '</span></div>' : '') + '</div>' +
+        '<div class="hb-ticket-stub"><small>' + esc(x.stub[0]) + '</small><b>' + esc(x.stub[1]) + '</b><small>' + esc(x.stub[2]) + '</small><i class="hb-barcode"></i></div></div>';
+    }
     return '';
   };
   const img = document.querySelector('#gate .lg-card img');
