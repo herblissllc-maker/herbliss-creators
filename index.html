@@ -216,7 +216,7 @@ button:focus-visible{outline:2px solid var(--ginger);outline-offset:2px}
 .hb-list.good li::before{content:"\2713";color:#8fdcaa}
 .hb-list.bad h4{color:#ffa38a}
 .hb-list.bad li::before{content:"\2715";color:#ff9478}
-.hb-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:38px 24px;margin:0;padding:0;list-style:none;counter-reset:hb}
+.hb-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:38px 28px;margin:0;padding:0;list-style:none;counter-reset:hb}
 .hb-steps li{counter-increment:hb;padding-top:10px;border-top:3px solid var(--deep)}
 .hb-steps li::before{content:counter(hb);display:block;font-size:clamp(64px,11cqw,104px);font-weight:800;font-stretch:75%;line-height:.88;color:transparent;-webkit-text-stroke:2px var(--forest)}
 .hb-steps li:last-child::before{color:var(--ginger);-webkit-text-stroke-color:var(--deep)}
@@ -251,6 +251,12 @@ button:focus-visible{outline:2px solid var(--ginger);outline-offset:2px}
 .hb-crew em{position:relative;z-index:1;margin:-26px 6px 0 -14px;padding:3px 8px;border-radius:999px;background:var(--ginger);color:var(--deep);font-style:normal;font-size:12px;font-weight:800;transform:rotate(-8deg)}
 .hb-crew span{margin-left:2px;font-size:13.5px;color:rgba(249,244,235,.7)}
 .hb-bring small{display:block;margin-top:16px;font-size:13px;line-height:1.5;color:rgba(249,244,235,.66)}
+.hb-house{margin-top:30px;padding:22px 26px 14px;border:2px dashed var(--deep);border-radius:22px}
+.hb-house h4{display:inline;margin:0 12px 0 0;font-size:clamp(22px,3.4cqw,28px);font-weight:800;font-stretch:75%;line-height:1;text-transform:uppercase}
+.hb-house small{font-size:13.5px;color:var(--muted)}
+.hb-house ul{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin:12px 0 0;padding:0;list-style:none}
+.hb-house li{position:relative;padding:9px 0 9px 24px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.hb-house li::before{content:"\2733";position:absolute;left:0;color:var(--ginger-ink)}
 .hb-ladder{position:relative;margin:4px 0 0;padding:0;list-style:none}
 .hb-ladder::before{content:"";position:absolute;left:15px;top:14px;bottom:86px;width:3px;background:var(--deep)}
 .hb-ladder li{position:relative;padding:0 0 18px 46px}
@@ -346,6 +352,7 @@ button:focus-visible{outline:2px solid var(--ginger);outline-offset:2px}
   .hb-stop::after{top:2px}
   .hb-stop:last-child{padding-bottom:0}
   .hb-lists,.hb-dd{grid-template-columns:1fr}
+  .hb-house ul{grid-template-columns:1fr}
   .hb-dd{gap:30px}
   .hb-steps{gap:30px 20px}
   .hb-big{padding:22px 22px 24px}
@@ -506,6 +513,7 @@ function briefHtml(b) {
         '<div class="hb-crew"><i class="me">' + esc(x.me) + '</i><u>\u2192</u>' + crew + '<span>' + esc(x.more || '') + '</span></div>' +
         (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</div></div>';
     }
+    if (x.t === 'house') return '<div class="hb-house"><h4>' + esc(x.h) + '</h4>' + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + list(x.items) + '</div>';
     if (x.t === 'ladder') return head(x) + '<ol class="hb-ladder">' + (x.start ? '<li class="start">' + esc(x.start) + '</li>' : '') +
       x.items.map(r => '<li' + (r.top ? ' class="top"' : '') + '><div class="hb-rung"><div class="hb-rung-at"><b>' + esc(r.at) + '</b><small>' + esc(x.unit || '') + '</small></div>' +
         '<div class="hb-rung-what"><small>' + esc(r.level) + '</small><b>' + esc(r.name) + '</b>' + (r.line ? '<p>' + esc(r.line) + '</p>' : '') + '</div>' +
