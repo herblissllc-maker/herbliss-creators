@@ -124,6 +124,89 @@ body:not(.locked) .lg-root{display:none}
 .lg-submit:disabled{opacity:.65;cursor:default;transform:none}
 body.locked{overflow:hidden}
 button:focus-visible{outline:2px solid var(--ginger);outline-offset:2px}
+/* ---- the brand brief (first screen after the code check) ---- */
+.hb{display:none}
+.hc-main.is-brief .hb{display:block}
+.hc-main.is-brief .hc-player,.hc-main.is-brief .hc-lesson-head,.hc-main.is-brief .hc-about{display:none}
+.hc-lesson.locked{color:var(--faint)}
+.hc-lesson.locked i{border-style:dashed}
+.hc-lesson.locked:hover{background:none}
+.hb-hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:end;min-height:340px;border-radius:22px;overflow:hidden;color:var(--cream);background:radial-gradient(110% 100% at 78% 70%,#22523a 0%,var(--forest) 48%,var(--deep) 100%);box-shadow:0 18px 50px rgba(16,47,28,.24)}
+.hb-hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20600%22%20role%3D%22img%22%20aria-label%3D%22herbliss%22%3E%3Ctitle%3Eherbliss%3C/title%3E%3Cg%20transform%3D%22translate%28300.00%2C404.06%29%20scale%281.6339%29%22%3E%3Cdefs%3E%3Cmask%20id%3D%22mmk%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%22-200%22%20y%3D%22-200%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20x%3D%22-200%22%20y%3D%22-200%22%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M0.0%2C0.0%20C-40.0%2C-34.0%20-46.0%2C-98.0%200.0%2C-130.0%20C46.0%2C-98.0%2040.0%2C-34.0%200.0%2C0.0Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%2214%22%20stroke-linejoin%3D%22round%22/%3E%3C/mask%3E%3C/defs%3E%3Cpath%20mask%3D%22url%28%23mmk%29%22%20fill%3D%22%23F9F4EB%22%20fill-rule%3D%22evenodd%22%20d%3D%22M-6.0%2C-2.0%20C-48.52%2C13.17%20-98.77%2C-9.88%20-102.82%2C-57.9%20C-59.21%2C-78.4%20-14.12%2C-46.41%20-6.0%2C-2.0ZM6.0%2C-2.0%20C14.12%2C-46.41%2059.21%2C-78.4%20102.82%2C-57.9%20C98.77%2C-9.88%2048.52%2C13.17%206.0%2C-2.0ZM-14.94%2C-7.16%20C-41.69%2C-18.45%20-67.47%2C-34.16%20-83.46%2C-46.72%20C-64.59%2C-39.15%20-38.09%2C-24.68%20-14.94%2C-7.16ZM14.94%2C-7.16%20C38.09%2C-24.68%2064.59%2C-39.15%2083.46%2C-46.72%20C67.47%2C-34.16%2041.69%2C-18.45%2014.94%2C-7.16Z%22/%3E%3Cpath%20fill%3D%22%23F9F4EB%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0.0%2C0.0%20C-40.0%2C-34.0%20-46.0%2C-98.0%200.0%2C-130.0%20C46.0%2C-98.0%2040.0%2C-34.0%200.0%2C0.0ZM0.0%2C-12.0%20C-3.6%2C-45.5%20-2.88%2C-80.6%200.0%2C-104.0%20C2.88%2C-80.6%203.6%2C-45.5%200.0%2C-12.0Z%22/%3E%3C/g%3E%3C/svg%3E") 14px 10px/84px 84px;opacity:.07}
+.hb-hero-text{position:relative;padding:38px 8px 40px 40px;align-self:center}
+.hb-kicker{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ginger)}
+.hb-hero h1{margin:14px 0 0;font-size:44px;font-weight:700;letter-spacing:-1.3px;line-height:1.02;text-wrap:balance}
+.hb-hero p{margin:16px 0 0;max-width:36ch;font-size:15px;line-height:1.55;color:rgba(249,244,235,.8)}
+.hb-hero-img{position:relative;align-self:end;padding:20px 18px 0 0}
+.hb-hero-img img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 20px rgba(3,12,7,.4))}
+.hb-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.hb-stat{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.hb-stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.6px;color:var(--forest);line-height:1.1}
+.hb-stat span{display:block;margin-top:5px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.hb-sec{display:grid;grid-template-columns:150px 1fr;gap:10px 28px;margin-top:46px;padding-top:30px;border-top:1px solid var(--line)}
+.hb-sec-head .hb-n{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:2px;color:var(--ginger-ink)}
+.hb-sec-head h2{margin:8px 0 0;font-size:25px;font-weight:700;letter-spacing:-.5px;line-height:1.1}
+.hb-body>*:first-child{margin-top:0}
+.hb-p{margin:16px 0 0;max-width:62ch;font-size:15.5px;line-height:1.65;color:var(--text)}
+.hb-h{margin:26px 0 10px;font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.hb-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hb-tags span{padding:10px 16px;border-radius:999px;background:var(--forest);color:var(--cream);font-size:15px;font-weight:600;letter-spacing:-.1px}
+.hb-callout{margin-top:18px;padding:18px 22px;border-left:3px solid var(--ginger);border-radius:0 14px 14px 0;background:rgba(235,146,42,.09)}
+.hb-callout b{display:block;font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ginger-ink)}
+.hb-callout p{margin:7px 0 0;font-size:17px;font-weight:600;line-height:1.45;letter-spacing:-.2px;color:var(--ink)}
+.hb-facts{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.hb-facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 18px;font-size:14px;color:var(--text)}
+.hb-facts div+div{border-top:1px solid var(--line)}
+.hb-facts div b{font-weight:600;color:var(--ink);text-align:right}
+.hb-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hb-tri span{display:grid;place-items:center;min-height:64px;padding:12px;border-radius:14px;background:var(--forest);color:var(--cream);font-size:15.5px;font-weight:600;text-align:center;line-height:1.25}
+.hb-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.hb-card{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.hb-card b{display:block;font-size:16px;font-weight:700;letter-spacing:-.2px;color:var(--forest)}
+.hb-card p{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:var(--text)}
+.hb-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.hb-col{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.hb-col .hb-h{margin-top:0}
+.hb-col ul{margin:0;padding:0;list-style:none}
+.hb-col li{position:relative;padding:6px 0 6px 22px;font-size:14px;line-height:1.45;color:var(--text)}
+.hb-col li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.hb-col.good li::before{background:#3d7d56}
+.hb-col.bad li::before{background:#b3401f}
+.hb-col.good .hb-h{color:#2c6a45}
+.hb-col.bad .hb-h{color:#a3381a}
+.hb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hb-chips span{padding:7px 13px;border:1px solid rgba(16,47,28,.16);border-radius:999px;background:var(--card);font-size:13.5px;color:var(--ink)}
+.hb-steps{margin:0;padding:0;list-style:none;counter-reset:hb}
+.hb-steps li{position:relative;counter-increment:hb;padding:0 0 20px 50px}
+.hb-steps li::before{content:counter(hb);position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--forest);color:var(--cream);font-size:13.5px;font-weight:700}
+.hb-steps li::after{content:"";position:absolute;left:15.5px;top:36px;bottom:4px;width:1.5px;background:rgba(16,47,28,.14)}
+.hb-steps li:last-child{padding-bottom:0}
+.hb-steps li:last-child::after{display:none}
+.hb-steps b{display:block;padding-top:5px;font-size:16px;font-weight:700;letter-spacing:-.2px}
+.hb-steps p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--text)}
+.hb-big{padding:30px 32px;border-radius:20px;color:var(--cream);background:linear-gradient(135deg,#1f4c33,var(--deep));box-shadow:0 14px 40px rgba(16,47,28,.22)}
+.hb-big b{display:block;font-size:64px;font-weight:700;letter-spacing:-2.4px;line-height:1;color:var(--ginger)}
+.hb-big span{display:block;margin-top:10px;font-size:18px;font-weight:600;letter-spacing:-.2px}
+.hb-big small{display:block;margin-top:12px;font-size:13.5px;line-height:1.5;color:rgba(249,244,235,.72)}
+.hb-note{margin:16px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.hb-confirm{margin-top:46px;padding:26px 28px;border:1px solid var(--line);border-radius:20px;background:var(--card);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.hb-confirm p{margin:0;max-width:44ch;font-size:14.5px;line-height:1.5;color:var(--text)}
+.hb-confirm p b{display:block;margin-bottom:3px;font-size:17px;color:var(--ink);letter-spacing:-.2px}
+.hc-main.is-brief .hc-pager{display:none}
+@media (max-width:900px){
+  .hb-hero{grid-template-columns:1fr;min-height:0}
+  .hb-hero-text{padding:28px 22px 6px}
+  .hb-hero h1{font-size:32px;letter-spacing:-.8px}
+  .hb-hero-img{padding:6px 14px 0;max-width:340px;margin:0 auto}
+  .hb-stats{grid-template-columns:1fr 1fr}
+  .hb-sec{grid-template-columns:1fr;margin-top:34px;padding-top:24px}
+  .hb-cards,.hb-two{grid-template-columns:1fr}
+  .hb-tri span{font-size:13.5px;min-height:56px;padding:10px 6px}
+  .hb-big{padding:24px 22px}
+  .hb-big b{font-size:48px;letter-spacing:-1.6px}
+  .hb-confirm{padding:22px 20px}
+  .hb-confirm .hc-btn{width:100%}
+}
 @media (max-width:900px){
   .hc-side{position:fixed;top:0;bottom:0;left:0;z-index:95;transform:translateX(-105%);transition:transform .22s cubic-bezier(.3,.9,.3,1);box-shadow:18px 0 48px rgba(8,24,14,.2)}
   .hc-side.on{transform:none}
@@ -176,6 +259,7 @@ button:focus-visible{outline:2px solid var(--ginger);outline-offset:2px}
       <button class="hc-burger" id="burger" aria-label="Open the lesson list">☰</button>
       <div class="hc-crumb" id="crumb"></div>
     </div>
+    <article class="hb" id="brief"></article>
     <div class="hc-player" id="player"></div>
     <div class="hc-lesson-head">
       <div><h1 id="title"></h1><div class="hc-type" id="type"></div></div>
@@ -206,23 +290,63 @@ function api(action, data) {
 let toastTimer;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 3200); }
 
+// The brand brief is the first item. While it asks for it, the lessons stay closed until it is confirmed.
+const briefIndex = () => flat.findIndex(l => l.kind === 'brief');
+const isLocked = l => { const b = flat[briefIndex()]; return !!b && b.lock && l.id !== b.id && !state.done[b.id]; };
 function current() {
   const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-  return Math.max(0, flat.findIndex(l => l.id === id));
+  const i = Math.max(0, flat.findIndex(l => l.id === id));
+  return isLocked(flat[i]) ? briefIndex() : i;
 }
 function go(i) { location.hash = '#/' + flat[i].id; }
+const LOCK = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+function briefHtml(b) {
+  const list = items => '<ul>' + items.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>';
+  const col = c => '<div class="hb-col' + (c.tone ? ' ' + esc(c.tone) : '') + '"><div class="hb-h">' + esc(c.h) + '</div>' + list(c.items) + '</div>';
+  const head = x => x.h ? '<div class="hb-h">' + esc(x.h) + '</div>' : '';
+  const block = x => {
+    if (x.t === 'p') return '<p class="hb-p">' + esc(x.text) + '</p>';
+    if (x.t === 'note') return '<p class="hb-note">' + esc(x.text) + '</p>';
+    if (x.t === 'tags') return '<div class="hb-tags">' + x.items.map(s => '<span>' + esc(s) + '</span>').join('') + '</div>';
+    if (x.t === 'callout') return '<div class="hb-callout"><b>' + esc(x.h) + '</b><p>' + esc(x.text) + '</p></div>';
+    if (x.t === 'facts') return head(x) + '<div class="hb-facts">' + x.rows.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('') + '</div>';
+    if (x.t === 'tri') return head(x) + '<div class="hb-tri">' + x.items.map(s => '<span>' + esc(s) + '</span>').join('') + '</div>';
+    if (x.t === 'cards') return head(x) + '<div class="hb-cards">' + x.items.map(c => '<div class="hb-card"><b>' + esc(c.h) + '</b><p>' + esc(c.p) + '</p></div>').join('') + '</div>';
+    if (x.t === 'two') return '<div class="hb-two">' + col(x.left) + col(x.right) + '</div>';
+    if (x.t === 'chips') return head(x) + '<div class="hb-chips">' + x.items.map(s => '<span>' + esc(s) + '</span>').join('') + '</div>';
+    if (x.t === 'steps') return '<ol class="hb-steps">' + x.items.map(s => '<li><b>' + esc(s.h) + '</b><p>' + esc(s.p) + '</p></li>').join('') + '</ol>';
+    if (x.t === 'big') return '<div class="hb-big"><b>' + esc(x.value) + '</b><span>' + esc(x.label) + '</span>' + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</div>';
+    return '';
+  };
+  const img = document.querySelector('#gate .lg-card img');
+  return '<header class="hb-hero"><div class="hb-hero-text"><div class="hb-kicker">' + esc(b.kicker) + '</div><h1>' + esc(b.title) + '</h1><p>' + esc(b.lead) + '</p></div>' +
+    '<div class="hb-hero-img">' + (img ? '<img src="' + img.src + '" alt="">' : '') + '</div></header>' +
+    '<div class="hb-stats">' + (b.stats || []).map(s => '<div class="hb-stat"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>').join('') + '</div>' +
+    b.sections.map(s => '<section class="hb-sec"><div class="hb-sec-head"><div class="hb-n">' + esc(s.n) + '</div><h2>' + esc(s.title) + '</h2></div>' +
+      '<div class="hb-body">' + s.blocks.map(block).join('') + '</div></section>').join('') +
+    '<div class="hb-confirm" id="brief-confirm"></div>';
+}
+function briefConfirm(l, ci) {
+  const done = !!state.done[l.id], next = flat[ci + 1];
+  $('brief-confirm').innerHTML = done
+    ? '<p><b>Brief confirmed ✓</b>You can come back to this page any time from the menu.</p>' + (next ? '<button class="hc-btn next" data-go="' + (ci + 1) + '">Go to the lessons →</button>' : '')
+    : '<p><b>Ready?</b>Confirm that you have read the brief' + (l.lock ? ' to open the lessons.' : '.') + '</p><button class="hc-btn next" data-confirm="1">' + esc(l.brief.confirm || 'I have read the brief') + ' →</button>';
+}
 
 function renderNav(ci) {
+  let num = 0;
   $('nav').innerHTML = COURSE.map((m, mi) => {
     const n = m.lessons.filter(l => state.done[m.slug + '/' + l.slug]).length;
+    const intro = m.lessons.some(l => l.kind === 'brief');
     return '<div class="hc-mod' + (state.collapsed[m.slug] ? ' collapsed' : '') + '">' +
       '<button class="hc-mod-head" data-mod="' + esc(m.slug) + '" aria-expanded="' + !state.collapsed[m.slug] + '">' +
-      '<span class="hc-mod-num">' + (mi + 1) + '</span><span class="hc-mod-title">' + esc(m.title) + '</span>' +
+      '<span class="hc-mod-num">' + (intro ? '★' : ++num) + '</span><span class="hc-mod-title">' + esc(m.title) + '</span>' +
       '<span class="hc-mod-count">' + n + '/' + m.lessons.length + '</span>' + CHEV + '</button>' +
       '<div class="hc-mod-lessons">' + m.lessons.map(l => {
-        const id = m.slug + '/' + l.slug, i = flat.findIndex(f => f.id === id), d = state.done[id];
-        return '<button class="hc-lesson' + (i === ci ? ' on' : '') + (d ? ' done' : '') + '" data-i="' + i + '"' + (i === ci ? ' aria-current="page"' : '') + '>' +
-          '<i>' + (d ? '✓' : '▶') + '</i><span>' + esc(l.title) + '</span></button>';
+        const id = m.slug + '/' + l.slug, i = flat.findIndex(f => f.id === id), d = state.done[id], lk = isLocked(flat[i]);
+        return '<button class="hc-lesson' + (i === ci ? ' on' : '') + (d ? ' done' : '') + (lk ? ' locked' : '') + '" data-i="' + i + '"' + (i === ci ? ' aria-current="page"' : '') + (lk ? ' title="Confirm the brief to open the lessons"' : '') + '>' +
+          '<i>' + (d ? '✓' : lk ? LOCK : l.kind === 'brief' ? '★' : '▶') + '</i><span>' + esc(l.title) + '</span></button>';
       }).join('') + '</div></div>';
   }).join('');
   const total = flat.length, n = flat.filter(l => state.done[l.id]).length, pct = Math.round(n / total * 100);
@@ -238,8 +362,11 @@ function render() {
   const ci = current(), l = flat[ci];
   renderNav(ci);
   $('crumb').innerHTML = esc(l.mod.title) + ' <em>›</em> ' + esc(l.title);
+  const isBrief = l.kind === 'brief';
+  document.querySelector('.hc-main').classList.toggle('is-brief', isBrief);
   if (shown !== l.id) {
-    $('player').innerHTML = l.kind === 'video'
+    $('brief').innerHTML = isBrief ? briefHtml(l.brief) : '';
+    $('player').innerHTML = isBrief ? '' : l.kind === 'video'
       ? '<video controls preload="metadata" playsinline src="' + esc(l.src) + '"></video>'
       : '<iframe src="' + esc(l.src) + '" title="' + esc(l.title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     shown = l.id;
@@ -250,6 +377,7 @@ function render() {
   $('type').textContent = l.type;
   $('about').textContent = l.about;
   document.title = l.title + ' · Herbliss Creator Course';
+  if (isBrief) briefConfirm(l, ci);
   const done = !!state.done[l.id], last = ci === flat.length - 1;
   const c = $('complete');
   c.className = 'hc-complete' + (done ? ' done' : '');
@@ -280,7 +408,16 @@ $('nav').addEventListener('click', e => {
   const m = e.target.closest('.hc-mod-head');
   if (m) { const s = m.dataset.mod; if (state.collapsed[s]) delete state.collapsed[s]; else state.collapsed[s] = true; save(); render(); return; }
   const b = e.target.closest('.hc-lesson');
-  if (b) { closeSide(); go(+b.dataset.i); }
+  if (b) {
+    closeSide();
+    if (isLocked(flat[+b.dataset.i])) { toast('Confirm the brief first to open the lessons.'); go(briefIndex()); return; }
+    go(+b.dataset.i);
+  }
+});
+$('brief').addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g) return go(+g.dataset.go);
+  if (e.target.closest('[data-confirm]')) { const ci = current(); toggleDone(true); if (flat[ci + 1]) go(ci + 1); }
 });
 $('pager').addEventListener('click', e => {
   const b = e.target.closest('[data-go]');
@@ -307,7 +444,7 @@ function busy(on) { const b = document.querySelector('.lg-submit'); b.disabled =
 function lock(msg) {
   code = ''; COURSE = []; flat = []; state.done = {}; shown = null;
   try { localStorage.removeItem(CODE_KEY); } catch (x) {}
-  $('player').innerHTML = ''; $('nav').innerHTML = ''; $('me').textContent = '';
+  $('player').innerHTML = ''; $('brief').innerHTML = ''; $('nav').innerHTML = ''; $('me').textContent = '';
   document.title = 'Herbliss · Creator Course';
   closeSide(); document.body.classList.add('locked');
   $('code').value = ''; busy(false); fail(msg || '', false); $('code').focus();
