@@ -134,7 +134,52 @@ dialog::backdrop{background:rgba(8,24,14,.45)}
 .toast{position:fixed;left:50%;bottom:22px;z-index:300;transform:translate(-50%,20px);padding:10px 16px;border-radius:11px;background:var(--deep);color:var(--cream);font-size:13px;box-shadow:0 10px 30px rgba(8,24,14,.3);opacity:0;pointer-events:none;transition:.2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* applications */
+.tabs{display:flex;gap:4px}
+.tab{height:36px;padding:0 13px;border:0;border-radius:9px;background:none;font-size:14px;font-weight:600;color:var(--muted)}
+.tab:hover{color:var(--forest)}
+.tab[aria-current="page"]{background:rgba(25,62,41,.09);color:var(--forest)}
+.tab b{margin-left:6px;padding:1px 7px;border-radius:20px;background:var(--ginger);color:var(--deep);font-size:12px}
+.linkbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13.5px}
+.linkbar.warn{border-color:rgba(168,75,8,.35);background:rgba(235,146,42,.12)}
+.linkbar>span{flex:1;min-width:200px;overflow-wrap:anywhere}
+.apps{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.people{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;max-height:calc(100vh - 100px);overflow-y:auto;position:sticky;top:76px}
+.person{display:flex;align-items:center;gap:11px;width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.person:last-child{border-bottom:0}
+.person:hover{background:rgba(16,47,28,.035)}
+.person[aria-current="true"]{background:rgba(25,62,41,.09)}
+.person .who-text{flex:1}
+.person .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--ginger)}
+.sheet{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--card);min-width:0}
+.sheet-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
+.sheet h2{margin:0 0 6px;font-size:30px;letter-spacing:-.6px;line-height:1.1;overflow-wrap:anywhere}
+.sheet-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;color:var(--muted)}
+.sheet-acts{display:flex;flex-wrap:wrap;gap:8px}
+.sheet-body{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;align-items:start}
+.works{display:flex;flex-wrap:wrap;gap:18px}
+.work{flex:1 1 100%;min-width:0}
+.work.tall{flex:0 1 350px}
+.work iframe,.work video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#0d1f14}
+.work.tall iframe,.work.tall video{aspect-ratio:9/16}
+.work.ig iframe{aspect-ratio:auto;height:740px;background:#fff}
+.work p{display:flex;justify-content:space-between;gap:10px;margin:7px 2px 0;font-size:13px;color:var(--muted)}
+.work a{color:var(--forest);font-weight:600}
+.noplay{padding:40px 20px;border:1px dashed rgba(16,47,28,.25);border-radius:12px;text-align:center}
+.facts{display:grid;gap:16px}
+.fact .eyebrow{margin-bottom:3px}
+.fact b{display:block;font-size:15.5px;font-weight:600;overflow-wrap:anywhere}
+.fact div.fa{display:flex;gap:6px;margin-top:6px}
+.fact textarea{width:100%;height:84px;padding:9px 11px;border:1.5px solid rgba(16,47,28,.2);border-radius:10px;background:#fff;font-size:14px;resize:vertical}
+.pill.new{background:rgba(235,146,42,.2);color:#7a3706}.pill.approved{background:rgba(25,62,41,.09);color:var(--forest)}.pill.declined{background:rgba(16,47,28,.07);color:var(--text)}
+.sendto{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#back-list{display:none}
+
 @media (max-width:980px){
+  .apps{grid-template-columns:minmax(0,1fr)}.people{position:static;max-height:none}
+  .apps.one .people{display:none}.apps:not(.one) .sheet{display:none}
+  #back-list{display:inline-flex;margin-bottom:14px}
+  .sheet-body{grid-template-columns:minmax(0,1fr)}.sheet{padding:18px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .list-head{display:none}
   .cols{grid-template-columns:1fr 1fr;gap:10px 14px}
@@ -144,6 +189,7 @@ dialog::backdrop{background:rgba(8,24,14,.45)}
   .label{display:block;margin-bottom:3px;font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint)}
   .detail{padding-left:18px}
 }
+@media (max-width:620px){.top{flex-wrap:wrap}.tabs{order:5;width:100%}.top #course-link{display:none}}
 @media (max-width:560px){
   .top{padding:10px 14px}.wrap{padding:18px 14px 60px}
   .head h1{font-size:25px}
@@ -175,11 +221,21 @@ dialog::backdrop{background:rgba(8,24,14,.45)}
 <div id="app" hidden>
   <header class="top">
     <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1149 236" role="img" aria-label="herbliss"><title>herbliss</title><g transform="translate(156.45,189.13) scale(1.0936)"><defs><mask id="mhz" maskUnits="userSpaceOnUse" x="-200" y="-200" width="400" height="400"><rect x="-200" y="-200" width="400" height="400" fill="#fff"/><path d="M0.0,0.0 C-40.0,-34.0 -46.0,-98.0 0.0,-130.0 C46.0,-98.0 40.0,-34.0 0.0,0.0Z" fill="#000" stroke="#000" stroke-width="14" stroke-linejoin="round"/></mask></defs><path mask="url(#mhz)" fill="#193E29" fill-rule="evenodd" d="M-6.0,-2.0 C-48.52,13.17 -98.77,-9.88 -102.82,-57.9 C-59.21,-78.4 -14.12,-46.41 -6.0,-2.0ZM6.0,-2.0 C14.12,-46.41 59.21,-78.4 102.82,-57.9 C98.77,-9.88 48.52,13.17 6.0,-2.0ZM-14.94,-7.16 C-41.69,-18.45 -67.47,-34.16 -83.46,-46.72 C-64.59,-39.15 -38.09,-24.68 -14.94,-7.16ZM14.94,-7.16 C38.09,-24.68 64.59,-39.15 83.46,-46.72 C67.47,-34.16 41.69,-18.45 14.94,-7.16Z"/><path fill="#193E29" fill-rule="evenodd" d="M0.0,0.0 C-40.0,-34.0 -46.0,-98.0 0.0,-130.0 C46.0,-98.0 40.0,-34.0 0.0,0.0ZM0.0,-12.0 C-3.6,-45.5 -2.88,-80.6 0.0,-104.0 C2.88,-80.6 3.6,-45.5 0.0,-12.0Z"/></g><path fill="#193E29" d="M424.2956851674237 126.8V192.0H390.2956851674237V131.4Q390.2956851674237 120.2 384.49568516742374 114.0Q378.69568516742373 107.8 368.8956851674237 107.8Q359.0956851674237 107.8 353.2956851674237 114.0Q347.49568516742374 120.2 347.49568516742374 131.4V192.0H313.2956851674237V44.0H347.49568516742374V95.39999999999999Q352.69568516742373 88.0 361.69568516742373 83.6Q370.69568516742373 79.19999999999999 381.8956851674237 79.19999999999999Q401.0956851674237 79.19999999999999 412.6956851674237 91.89999999999999Q424.2956851674237 104.6 424.2956851674237 126.8Z M550.2956851674237 144.4H472.8956851674237Q473.6956851674237 154.8 479.59568516742365 160.3Q485.4956851674237 165.8 494.0956851674237 165.8Q506.8956851674237 165.8 511.8956851674237 155.0H548.2956851674237Q545.4956851674237 166.0 538.1956851674238 174.8Q530.8956851674237 183.6 519.8956851674237 188.6Q508.8956851674237 193.6 495.2956851674237 193.6Q478.8956851674237 193.6 466.0956851674237 186.6Q453.2956851674237 179.6 446.0956851674237 166.6Q438.8956851674237 153.6 438.8956851674237 136.2Q438.8956851674237 118.8 445.99568516742374 105.8Q453.0956851674237 92.8 465.8956851674237 85.8Q478.6956851674237 78.8 495.2956851674237 78.8Q511.4956851674237 78.8 524.0956851674237 85.6Q536.6956851674237 92.39999999999999 543.7956851674237 105.0Q550.8956851674237 117.6 550.8956851674237 134.4Q550.8956851674237 139.2 550.2956851674237 144.4ZM515.8956851674237 125.39999999999999Q515.8956851674237 116.6 509.8956851674237 111.39999999999999Q503.8956851674237 106.19999999999999 494.8956851674237 106.19999999999999Q486.2956851674237 106.19999999999999 480.3956851674237 111.19999999999999Q474.4956851674237 116.2 473.0956851674237 125.39999999999999Z M635.6956851674238 79.19999999999999V115.39999999999999H626.2956851674238Q613.4956851674237 115.39999999999999 607.0956851674238 120.89999999999999Q600.6956851674238 126.39999999999999 600.6956851674238 140.2V192.0H566.4956851674237V80.39999999999999H600.6956851674238V99.0Q606.6956851674238 89.8 615.6956851674238 84.5Q624.6956851674238 79.19999999999999 635.6956851674238 79.19999999999999Z M718.2956851674237 78.8Q732.0956851674237 78.8 743.2956851674237 85.8Q754.4956851674237 92.8 760.9956851674237 105.8Q767.4956851674237 118.8 767.4956851674237 136.0Q767.4956851674237 153.2 760.9956851674237 166.3Q754.4956851674237 179.4 743.2956851674237 186.5Q732.0956851674237 193.6 718.2956851674237 193.6Q706.4956851674237 193.6 697.6956851674238 188.89999999999998Q688.8956851674237 184.2 683.8956851674237 176.4V192.0H649.6956851674237V44.0H683.8956851674237V96.19999999999999Q688.6956851674237 88.39999999999999 697.6956851674237 83.6Q706.6956851674237 78.8 718.2956851674237 78.8ZM708.0956851674237 108.6Q697.8956851674237 108.6 690.7956851674237 116.0Q683.6956851674237 123.39999999999999 683.6956851674237 136.2Q683.6956851674237 149.0 690.7956851674237 156.4Q697.8956851674237 163.8 708.0956851674237 163.8Q718.2956851674237 163.8 725.4956851674237 156.3Q732.6956851674237 148.8 732.6956851674237 136.0Q732.6956851674237 123.2 725.5956851674237 115.9Q718.4956851674237 108.6 708.0956851674237 108.6Z M817.2956851674238 44.0V192.0H783.0956851674238V44.0Z M836.4956851674237 50.400000000000006Q836.4956851674237 42.400000000000006 842.1956851674238 37.099999999999994Q847.8956851674237 31.799999999999983 856.8956851674237 31.799999999999983Q865.6956851674237 31.799999999999983 871.3956851674236 37.099999999999994Q877.0956851674237 42.400000000000006 877.0956851674237 50.400000000000006Q877.0956851674237 58.19999999999999 871.3956851674236 63.49999999999999Q865.6956851674237 68.8 856.8956851674237 68.8Q847.8956851674237 68.8 842.1956851674238 63.49999999999999Q836.4956851674237 58.19999999999999 836.4956851674237 50.400000000000006ZM873.8956851674237 80.39999999999999V192.0H839.6956851674237V80.39999999999999Z M890.2956851674237 155.4H924.0956851674238Q924.6956851674237 161.2 929.4956851674237 164.8Q934.2956851674237 168.4 941.2956851674237 168.4Q947.6956851674237 168.4 951.1956851674237 165.9Q954.6956851674237 163.4 954.6956851674237 159.4Q954.6956851674237 154.6 949.6956851674237 152.3Q944.6956851674237 150.0 933.4956851674237 147.2Q921.4956851674237 144.4 913.4956851674237 141.3Q905.4956851674237 138.2 899.6956851674238 131.5Q893.8956851674237 124.8 893.8956851674237 113.39999999999999Q893.8956851674237 103.8 899.1956851674238 95.9Q904.4956851674237 88.0 914.7956851674237 83.4Q925.0956851674238 78.8 939.2956851674237 78.8Q960.2956851674237 78.8 972.3956851674237 89.19999999999999Q984.4956851674237 99.6 986.2956851674237 116.8H954.6956851674237Q953.8956851674237 111.0 949.5956851674237 107.6Q945.2956851674237 104.19999999999999 938.2956851674237 104.19999999999999Q932.2956851674237 104.19999999999999 929.0956851674237 106.5Q925.8956851674237 108.8 925.8956851674237 112.8Q925.8956851674237 117.6 930.9956851674237 120.0Q936.0956851674238 122.39999999999999 946.8956851674237 124.8Q959.2956851674237 128.0 967.0956851674237 131.1Q974.8956851674237 134.2 980.7956851674237 141.1Q986.6956851674238 148.0 986.8956851674237 159.6Q986.8956851674237 169.4 981.3956851674237 177.10000000000002Q975.8956851674237 184.8 965.5956851674237 189.2Q955.2956851674237 193.6 941.6956851674237 193.6Q927.0956851674238 193.6 915.6956851674238 188.6Q904.2956851674237 183.6 897.6956851674238 174.89999999999998Q891.0956851674238 166.2 890.2956851674237 155.4Z M999.4956851674237 155.4H1033.2956851674237Q1033.8956851674238 161.2 1038.6956851674238 164.8Q1043.4956851674237 168.4 1050.4956851674237 168.4Q1056.8956851674238 168.4 1060.3956851674238 165.9Q1063.8956851674238 163.4 1063.8956851674238 159.4Q1063.8956851674238 154.6 1058.8956851674238 152.3Q1053.8956851674238 150.0 1042.6956851674238 147.2Q1030.6956851674238 144.4 1022.6956851674238 141.3Q1014.6956851674238 138.2 1008.8956851674238 131.5Q1003.0956851674238 124.8 1003.0956851674238 113.39999999999999Q1003.0956851674238 103.8 1008.3956851674238 95.9Q1013.6956851674238 88.0 1023.9956851674237 83.4Q1034.2956851674237 78.8 1048.4956851674237 78.8Q1069.4956851674237 78.8 1081.5956851674237 89.19999999999999Q1093.6956851674238 99.6 1095.4956851674237 116.8H1063.8956851674238Q1063.0956851674237 111.0 1058.7956851674237 107.6Q1054.4956851674237 104.19999999999999 1047.4956851674237 104.19999999999999Q1041.4956851674237 104.19999999999999 1038.2956851674237 106.5Q1035.0956851674237 108.8 1035.0956851674237 112.8Q1035.0956851674237 117.6 1040.1956851674236 120.0Q1045.2956851674237 122.39999999999999 1056.0956851674237 124.8Q1068.4956851674237 128.0 1076.2956851674237 131.1Q1084.0956851674237 134.2 1089.9956851674237 141.1Q1095.8956851674238 148.0 1096.0956851674237 159.6Q1096.0956851674237 169.4 1090.5956851674237 177.10000000000002Q1085.0956851674237 184.8 1074.7956851674237 189.2Q1064.4956851674237 193.6 1050.8956851674238 193.6Q1036.2956851674237 193.6 1024.8956851674238 188.6Q1013.4956851674237 183.6 1006.8956851674238 174.89999999999998Q1000.2956851674238 166.2 999.4956851674237 155.4Z"/></svg></span><span class="tag">Admin</span>
+    <nav class="tabs" aria-label="Admin pages"><button class="tab" type="button" id="tab-apps">Applications</button><button class="tab" type="button" id="tab-creators">Creators</button></nav>
     <span class="grow"></span>
     <a class="btn small" id="course-link" target="_blank" rel="noopener">Open course ↗</a>
     <button class="btn small" id="signout" type="button">Sign out</button>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="view-apps" hidden>
+    <div class="head">
+      <div><h1 style="margin-top:0">Applications</h1><p>Watch their work, then approve or decline. Only people you approve get the Discord link.</p></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="refresh-apps" type="button">Refresh</button><button class="btn primary" id="share-link" type="button">Copy apply link</button></div>
+    </div>
+    <div class="linkbar" id="discord-bar"></div>
+    <div class="tools"><div class="chips" id="app-chips"></div></div>
+    <div class="apps" id="apps"><div class="people" id="people"></div><article class="sheet" id="sheet" aria-live="polite"></article></div>
+  </main>
+  <main class="wrap" id="view-creators">
     <div class="head">
       <div>
         <div class="eyebrow">Creator course</div>
@@ -231,15 +287,94 @@ dialog::backdrop{background:rgba(8,24,14,.45)}
   <div class="dlg-acts"><button class="btn" type="button" data-close>Cancel</button><button class="btn danger" type="button" id="confirm-ok"></button></div>
 </div></dialog>
 
+<dialog id="dlg-send"><div class="dlg">
+  <h2 id="send-title"></h2>
+  <p id="send-sub"></p>
+  <p class="invite" id="send-text"></p>
+  <div class="sendto" id="send-to"></div>
+  <div class="dlg-acts"><button class="btn" type="button" data-close>Close</button></div>
+</div></dialog>
+
+<dialog id="dlg-discord"><form class="dlg" id="discord-form" method="dialog" autocomplete="off">
+  <h2>Discord invite link</h2>
+  <p>It goes in the message you send when you approve someone. It is never shown on the apply page.</p>
+  <div class="field"><label class="eyebrow" for="d-link">Link</label><input id="d-link" maxlength="120" spellcheck="false" placeholder="https://discord.gg/..."><small>In Discord: Invite people, Edit invite link, never expires.</small></div>
+  <p class="error" id="discord-error" role="alert"></p>
+  <div class="dlg-acts"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit" id="discord-save">Save link</button></div>
+</form></dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+/* Turns a link to someone's work into something that plays on our page.
+   Shared by the apply page and the admin page (build.py pastes it into both).
+   herbVideo(link) -> {kind, src, tall, url}  or  {problem: 'empty' | 'bad' | 'tiktok-short' | 'profile' | 'folder' | 'unknown', url} */
+function herbVideo(raw) {
+  var s = String(raw == null ? '' : raw).trim(), u, m;
+  if (!s) return { problem: 'empty' };
+  if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  try { u = new URL(s); } catch (e) { return { problem: 'bad' }; }
+  if (!/\.[a-z]{2,}$/i.test(u.hostname) || /\s/.test(s)) return { problem: 'bad' };
+  u.protocol = 'https:';
+  var h = u.hostname.toLowerCase().replace(/^(www|m|mobile|web)\./, ''), p = u.pathname, url = u.href;
+  var ok = function (kind, src, tall, clean) { return { kind: kind, src: src, tall: !!tall, url: clean || url }; };
+  var no = function (why) { return { problem: why, url: url }; };
+  if (h === 'youtu.be' || h === 'youtube.com' || h === 'youtube-nocookie.com') {
+    var id = h === 'youtu.be' ? p.slice(1).split('/')[0] : u.searchParams.get('v'), short = false;
+    if ((m = p.match(/^\/(shorts|embed|live|v)\/([\w-]{6,20})/))) { id = m[2]; short = m[1] === 'shorts'; }
+    if (!/^[\w-]{6,20}$/.test(id || '')) return no('profile');
+    return ok('YouTube', 'https://www.youtube.com/embed/' + id + '?rel=0&playsinline=1', short, 'https://www.youtube.com/' + (short ? 'shorts/' : 'watch?v=') + id);
+  }
+  if (h === 'tiktok.com' || /\.tiktok\.com$/.test(h)) {
+    if ((m = p.match(/\/(?:video|v1|v2|v)\/(\d{8,25})/))) return ok('TikTok', 'https://www.tiktok.com/player/v1/' + m[1] + '?rel=0&description=0&music_info=0', true);
+    if (/^(vm|vt)\./.test(h) || /^\/t\//.test(p)) return no('tiktok-short');
+    return no('profile');
+  }
+  if (h === 'instagram.com') {
+    if ((m = p.match(/\/(reel|reels|p|tv)\/([\w-]{5,40})/))) { var k = m[1] === 'p' ? 'p' : 'reel'; return ok('Instagram', 'https://www.instagram.com/' + k + '/' + m[2] + '/embed/', true, 'https://www.instagram.com/' + k + '/' + m[2] + '/'); }
+    return no(/^\/share\//.test(p) ? 'unknown' : 'profile');
+  }
+  if (h === 'drive.google.com' || h === 'docs.google.com') {
+    if (/\/folders\//.test(p)) return no('folder');
+    var d = (p.match(/\/d\/([\w-]{15,})/) || [])[1] || u.searchParams.get('id');
+    return /^[\w-]{15,}$/.test(d || '') ? ok('Google Drive', 'https://drive.google.com/file/d/' + d + '/preview', false, 'https://drive.google.com/file/d/' + d + '/view') : no('unknown');
+  }
+  if (h === 'vimeo.com' || h === 'player.vimeo.com') {
+    if ((m = p.match(/\/(\d{6,12})(?:\/(\w+))?/))) return ok('Vimeo', 'https://player.vimeo.com/video/' + m[1] + (m[2] || u.searchParams.get('h') ? '?h=' + encodeURIComponent(m[2] || u.searchParams.get('h')) : ''), false);
+    return no('profile');
+  }
+  if (h === 'loom.com') return (m = p.match(/\/(?:share|embed)\/(\w{20,})/)) ? ok('Loom', 'https://www.loom.com/embed/' + m[1], false) : no('unknown');
+  if (h === 'streamable.com') return (m = p.match(/^\/(?:e\/)?(\w{4,12})$/)) ? ok('Streamable', 'https://streamable.com/e/' + m[1], false) : no('unknown');
+  if (h === 'facebook.com' && /\/(reel|videos|watch)\b/.test(p)) return ok('Facebook', 'https://www.facebook.com/plugins/video.php?show_text=false&href=' + encodeURIComponent(url), /\/reel\//.test(p));
+  if (h === 'dropbox.com' && /\.(mp4|mov|m4v|webm)$/i.test(p)) { if (/^\/(sh|scl\/fo)\//.test(p)) return no('folder'); u.searchParams.delete('dl'); u.searchParams.set('raw', '1'); return ok('file', u.href, false); }
+  if (/\.(mp4|mov|m4v|webm)$/i.test(p)) return ok('file', url, false);
+  return no('unknown');
+}
+/* TikTok's app shares short links that hide the video number. TikTok's own public lookup gives it back. */
+function herbVideoFind(raw) {
+  var v = herbVideo(raw);
+  if (v.problem !== 'tiktok-short') return Promise.resolve(v);
+  return fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(v.url)).then(function (r) { return r.json(); }).then(function (j) {
+    var m = String(j.html || '').match(/(?:player\/v1|video)\/(\d{8,25})/) || String(j.embed_product_id || '').match(/^(\d{8,25})$/);
+    var who = /^https:\/\/www\.tiktok\.com\/@[\w.]+$/.test(j.author_url || '') ? j.author_url : 'https://www.tiktok.com/@_';
+    return m ? herbVideo(who + '/video/' + m[1]) : v;
+  }).catch(function () { return v; });
+}
+function herbPlayer(v, title) {
+  var n;
+  if (v.kind === 'file') { n = document.createElement('video'); n.controls = true; n.playsInline = true; n.preload = 'metadata'; }
+  else { n = document.createElement('iframe'); n.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; n.allowFullscreen = true; n.referrerPolicy = 'strict-origin-when-cross-origin'; }
+  n.title = title || 'Video'; n.src = v.src;
+  return n;
+}
+
 const API = 'https://script.google.com/macros/s/AKfycbzaPns_zrbwLigRDAc2sJITdqfEMXTHJMa1vh3XksW7dvgLSt2twlr9PNM-FX5v0WTs/exec', KEY_NAME = 'herbliss-creator-admin-key';
 const COURSE_URL = new URL('./', location.href).href;
 const $ = id => document.getElementById(id);
 const COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 let key = '', creators = [], lessons = [], serverNow = Date.now(), skew = 0;
 let filter = 'all', open = {}, editing = null;
+let apps = [], discord = '', appFilter = 'new', picked = '', view = '', shown = '';
 
 // Build elements without ever treating a creator's text as HTML.
 function el(tag, props, ...kids) {
@@ -281,7 +416,7 @@ const day = iso => iso ? new Date(iso).toLocaleDateString(undefined, { day: 'num
 
 // ---------- sign in ----------
 function signOut(msg) {
-  key = ''; creators = [];
+  key = ''; creators = []; apps = []; discord = ''; picked = ''; shown = ''; view = ''; $('sheet').replaceChildren(); $('people').replaceChildren();
   try { sessionStorage.removeItem(KEY_NAME); localStorage.removeItem(KEY_NAME); } catch (e) {}
   $('app').hidden = true; $('gate').hidden = false; $('list').replaceChildren();
   $('key').value = ''; $('gate-error').textContent = msg || ''; $('gate-btn').disabled = false; $('key').focus();
@@ -290,7 +425,10 @@ function load(quiet) {
   return api('admin.list').then(r => {
     if (!r.ok) throw new Error(r.error);
     creators = r.creators; lessons = r.lessons; skew = Date.parse(r.now) - Date.now();
+    apps = r.applications || []; discord = r.discord || '';
     $('gate').hidden = true; $('app').hidden = false; render();
+    if (!view) { view = apps.some(a => a.status === 'new') || !creators.length ? 'apps' : 'creators'; if (!apps.some(a => a.status === 'new')) appFilter = 'all'; }
+    renderApps();
     if (!quiet) toast('Up to date');
   });
 }
@@ -305,6 +443,106 @@ $('gate-form').addEventListener('submit', e => {
 $('signout').addEventListener('click', () => signOut(''));
 $('refresh').addEventListener('click', () => load(false).catch(() => toast("Couldn't refresh")));
 $('course-link').href = COURSE_URL;
+
+// ---------- applications ----------
+const APPLY_URL = new URL('apply', COURSE_URL).href;
+const APP_FILTERS = [['new', 'New'], ['approved', 'Approved'], ['declined', 'Declined'], ['all', 'All']];
+const fullName = a => a.first + ' ' + a.last;
+const byId = id => apps.find(a => a.id === id);
+function setView(v) { view = v; renderApps(); window.scrollTo(0, 0); }
+$('tab-apps').addEventListener('click', () => setView('apps'));
+$('tab-creators').addEventListener('click', () => setView('creators'));
+$('refresh-apps').addEventListener('click', () => load(false).catch(() => toast("Couldn't refresh")));
+$('share-link').addEventListener('click', () => copy(APPLY_URL, 'Apply link copied'));
+function renderApps() {
+  $('view-apps').hidden = view !== 'apps'; $('view-creators').hidden = view !== 'creators';
+  ['apps', 'creators'].forEach(v => view === v ? $('tab-' + v).setAttribute('aria-current', 'page') : $('tab-' + v).removeAttribute('aria-current'));
+  const fresh = apps.filter(a => a.status === 'new').length;
+  $('tab-apps').replaceChildren('Applications', fresh ? el('b', { text: String(fresh) }) : '');
+  $('discord-bar').className = 'linkbar' + (discord ? '' : ' warn');
+  $('discord-bar').replaceChildren(el('span', { text: discord ? 'Discord invite: ' + discord : 'No Discord invite link yet. Add it so it goes out when you approve someone.' }),
+    el('button', { class: 'btn small', type: 'button', onclick: openDiscord }, discord ? 'Change' : 'Add link'));
+  $('app-chips').replaceChildren(...APP_FILTERS.map(f => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(appFilter === f[0]), onclick: () => { appFilter = f[0]; picked = ''; renderApps(); } },
+    f[1], el('b', { text: String(apps.filter(a => f[0] === 'all' || a.status === f[0]).length) }))));
+  const rows = apps.filter(a => appFilter === 'all' || a.status === appFilter || a.id === picked).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+  const wide = window.matchMedia('(min-width:981px)').matches;
+  if (!rows.some(a => a.id === picked)) picked = wide && rows.length ? rows[0].id : '';
+  $('apps').classList.toggle('one', !!picked);
+  $('people').hidden = !rows.length && !!apps.length && wide;
+  $('people').replaceChildren(...(rows.length ? rows.map(a => el('button', { class: 'person', type: 'button', 'aria-current': String(a.id === picked), onclick: () => { picked = a.id; renderApps(); } },
+    el('span', { class: 'avatar', text: (a.first[0] || '?').toUpperCase() }),
+    el('span', { class: 'who-text' }, el('b', { text: fullName(a) }), el('small', { text: (a.status === 'new' ? '' : a.status === 'approved' ? (a.sentAt ? 'Invite sent · ' : 'Approved · ') : 'Declined · ') + ago(a.createdAt) })),
+    a.status === 'new' && el('span', { class: 'dot', title: 'New' }))) : [el('div', { class: 'empty' }, el('b', { text: apps.length ? 'Nobody here' : 'No applications yet' }), apps.length ? 'Try another filter.' : 'Send the apply link to creators.')]));
+  renderSheet();
+}
+function renderSheet() {
+  const a = byId(picked), box = $('sheet');
+  if (!a) { shown = ''; return box.replaceChildren(el('div', { class: 'empty' }, el('b', { text: apps.length ? 'Nobody here' : 'No applications yet' }), apps.length ? 'Try another filter.' : 'When someone applies, their video plays here.')); }
+  const top = sheetTop(a);
+  if (shown === a.id) { box.querySelector('.sheet-top').replaceWith(top); return; }          // keep a playing video running
+  shown = a.id;
+  const contact = (label, value, ...acts) => el('div', { class: 'fact' }, el('div', { class: 'eyebrow', text: label }), el('b', { text: value }), el('div', { class: 'fa' }, ...acts));
+  const cp = (v, n) => el('button', { class: 'btn small', type: 'button', onclick: () => copy(v, n + ' copied') }, 'Copy');
+  const go = (href, t) => el('a', { class: 'btn small', href: href, target: '_blank', rel: 'noopener noreferrer' }, t);
+  const note = el('textarea', { maxlength: '400', 'aria-label': 'Note about ' + fullName(a), placeholder: 'Only you see this' }); note.value = a.note;
+  note.addEventListener('change', () => api('admin.app.update', { id: a.id, note: note.value }).then(r => { if (!r.ok) throw 0; putApp(r.application); toast('Note saved'); }).catch(e => { if (e.message !== 'forbidden') toast("Couldn't save the note. Try again."); }));
+  box.replaceChildren(el('button', { class: 'btn small', type: 'button', id: 'back-list', onclick: () => { picked = ''; renderApps(); } }, '← All applications'), top,
+    el('div', { class: 'sheet-body' },
+      el('div', { class: 'works' }, ...a.videos.map((link, i) => work(link, fullName(a), i, a.videos.length))),
+      el('div', { class: 'facts' },
+        a.whatsapp && contact('WhatsApp', '+' + a.whatsapp, go('https://wa.me/' + a.whatsapp, 'Open chat'), cp('+' + a.whatsapp, 'Number')),
+        a.instagram && contact('Instagram', '@' + a.instagram, go('https://www.instagram.com/' + encodeURIComponent(a.instagram) + '/', 'Open profile'), cp('@' + a.instagram, 'Username')),
+        contact('Email', a.email, go('mailto:' + encodeURIComponent(a.email).replace('%40', '@'), 'Write'), cp(a.email, 'Email')),
+        el('div', { class: 'fact' }, el('div', { class: 'eyebrow', text: 'Your note' }), note))));
+}
+function work(link, name, i, n) {
+  const v = herbVideo(link), safeLink = /^https:\/\//.test(link) ? link : '';
+  const open = safeLink && el('a', { href: safeLink, target: '_blank', rel: 'noopener noreferrer', text: 'Open original' });
+  if (!v.src) return el('div', { class: 'work' }, el('div', { class: 'noplay' }, 'This link cannot play here. ', open));
+  return el('div', { class: 'work' + (v.tall ? ' tall' : '') + (v.kind === 'Instagram' ? ' ig' : '') }, herbPlayer(v, 'Video by ' + name),
+    el('p', {}, el('span', { text: (v.kind === 'file' ? 'Video file' : v.kind) + (n > 1 ? ' · ' + (i + 1) + ' of ' + n : '') }), open));
+}
+function sheetTop(a) {
+  const set = status => () => decide(a, status), b = (t, c, fn) => el('button', { class: 'btn ' + c, type: 'button', onclick: fn }, t);
+  const acts = a.status === 'new' ? [b('Decline', '', set('declined')), b('Approve', 'primary', set('approved'))]
+    : a.status === 'approved' ? [b('Undo', '', set('new')), !creators.some(c => c.contact && [a.email, '@' + a.instagram, '+' + a.whatsapp].includes(c.contact)) && b('Give course code', '', () => openForm(null, a)), b(a.sentAt ? 'Send invite again' : 'Send Discord invite', 'primary', () => sendBox(a))]
+    : [b('Delete', 'danger', () => confirmBox('Delete ' + fullName(a) + '?', 'Their application and contact details are deleted. This cannot be undone.', 'Delete application', () => api('admin.app.remove', { id: a.id }).then(r => { if (!r.ok) throw 0; apps = apps.filter(x => x.id !== a.id); picked = ''; renderApps(); toast('Application deleted'); }))), b('Undo', '', set('new'))];
+  return el('div', { class: 'sheet-top' }, el('div', {}, el('h2', { text: fullName(a) }),
+    el('div', { class: 'sheet-sub' }, el('span', { class: 'pill ' + a.status, text: a.status === 'new' ? 'New' : a.status === 'approved' ? 'Approved' : 'Declined' }),
+      el('span', { text: 'Applied ' + ago(a.createdAt).toLowerCase() }), a.from && el('span', { text: 'Sent by ' + a.from }), a.sentAt && el('span', { text: 'Invite sent ' + ago(a.sentAt).toLowerCase() }))),
+    el('div', { class: 'sheet-acts' }, ...acts));
+}
+function putApp(a) { const i = apps.findIndex(x => x.id === a.id); if (i >= 0) apps[i] = a; renderApps(); }
+function decide(a, status) {
+  api('admin.app.update', { id: a.id, status: status }).then(r => { if (!r.ok) throw 0; putApp(r.application);
+    if (status === 'approved') sendBox(r.application); else toast(status === 'declined' ? fullName(a) + ' declined' : fullName(a) + ' is back in New'); })
+    .catch(e => { if (e.message !== 'forbidden') toast("Couldn't save that. Try again."); });
+}
+const welcome = a => 'Hi ' + a.first + ', we watched your work and you are in. Welcome to Herbliss!\n\nJoin our private Discord here: ' + discord + '\n\nStart with the start-here channel. The invite is only for you, so please do not share it.';
+function sendBox(a) {
+  if (!discord) { afterDiscord = a.id; return openDiscord(); }
+  $('send-title').textContent = a.first + ' is approved'; $('send-sub').textContent = 'Send the Discord invite. The message opens ready to go and you press send.';
+  const msg = welcome(a); $('send-text').textContent = msg;
+  const mark = () => api('admin.app.update', { id: a.id, sent: true }).then(r => { if (r.ok) putApp(r.application); }).catch(() => {});
+  const go = (href, t, first) => el('a', { class: 'btn' + (first ? ' primary' : ''), href: href, target: '_blank', rel: 'noopener noreferrer', onclick: mark }, t);
+  $('send-to').replaceChildren(...[
+    a.whatsapp && go('https://wa.me/' + a.whatsapp + '?text=' + encodeURIComponent(msg), 'WhatsApp', true),
+    a.instagram && el('a', { class: 'btn' + (a.whatsapp ? '' : ' primary'), href: 'https://ig.me/m/' + encodeURIComponent(a.instagram), target: '_blank', rel: 'noopener noreferrer', onclick: () => { copy(msg, 'Message copied. Paste it in the chat.'); mark(); } }, 'Instagram'),
+    go('mailto:' + encodeURIComponent(a.email).replace('%40', '@') + '?subject=' + encodeURIComponent('Welcome to Herbliss') + '&body=' + encodeURIComponent(msg), 'Email'),
+    el('button', { class: 'btn', type: 'button', onclick: () => { copy(msg, 'Message copied'); mark(); } }, 'Copy')].filter(Boolean));
+  if (!$('dlg-send').open) $('dlg-send').showModal();
+}
+let afterDiscord = '';
+function openDiscord() { $('d-link').value = discord; $('discord-error').textContent = ''; $('discord-save').disabled = false; $('dlg-discord').showModal(); $('d-link').focus(); }
+$('dlg-discord').addEventListener('close', () => { const a = byId(afterDiscord); afterDiscord = ''; if (a && discord) sendBox(a); });
+$('discord-form').addEventListener('submit', e => {
+  e.preventDefault(); $('discord-save').disabled = true;
+  let v = $('d-link').value.trim(); if (v && !/^https?:/i.test(v)) v = 'https://' + v; v = v.split(/[?#]/)[0].replace(/^http:/i, 'https:').replace(/\/$/, '');
+  api('admin.settings', { discord: v }).then(r => {
+    if (!r.ok) throw new Error(r.error);
+    discord = r.discord; $('dlg-discord').close(); renderApps(); toast(discord ? 'Discord link saved' : 'Discord link removed');
+  }).catch(err => { $('discord-save').disabled = false; if (err.message !== 'forbidden') $('discord-error').textContent = err.message === 'discord' ? 'Use an invite link like https://discord.gg/abc123.' : "Couldn't save that. Try again."; else $('dlg-discord').close(); });
+});
 
 // ---------- the list ----------
 const FILTERS = [
@@ -378,7 +616,7 @@ function detail(c) {
       el('button', { class: 'btn small', type: 'button', onclick: () => confirmBox('Give ' + c.name + ' a new code?', 'Their current code stops working at once. Their progress is kept. You will need to send them the new code.', 'New code', () => api('admin.reset', { id: c.id }).then(r => { if (!r.ok) throw 0; put(r.creator); showCode(r.creator, 'New code for ' + r.creator.name, 'The old code no longer works.'); })) }, 'New code'),
       el('button', { class: 'btn small danger', type: 'button', onclick: () => confirmBox('Remove ' + c.name + '?', 'Their code stops working and their progress is deleted. This cannot be undone. To keep the progress, pause them instead.', 'Remove creator', () => api('admin.remove', { id: c.id }).then(r => { if (!r.ok) throw 0; creators = creators.filter(x => x.id !== c.id); render(); toast(c.name + ' removed'); })) }, 'Remove')));
 }
-function put(c) { const i = creators.findIndex(x => x.id === c.id); if (i < 0) creators.push(c); else creators[i] = c; render(); }
+function put(c) { const i = creators.findIndex(x => x.id === c.id); if (i < 0) creators.push(c); else creators[i] = c; render(); renderApps(); }
 function setStatus(c, status) {
   api('admin.update', { id: c.id, status: status }).then(r => { if (!r.ok) throw 0; put(r.creator); toast(status === 'paused' ? c.name + ' paused. Their code no longer works.' : c.name + ' is active again'); })
     .catch(e => { if (e.message !== 'forbidden') toast("Couldn't save that. Try again."); });
@@ -388,12 +626,12 @@ $('sort').addEventListener('change', render);
 
 // ---------- dialogs ----------
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
-function openForm(c) {
+function openForm(c, from) {
   editing = c;
   $('form-title').textContent = c ? 'Edit ' + c.name : 'Add creator';
   $('form-sub').textContent = c ? 'Their code and progress stay the same.' : 'They get a personal code for the course.';
   $('form-save').textContent = c ? 'Save' : 'Add creator';
-  $('f-name').value = c ? c.name : ''; $('f-contact').value = c ? c.contact : ''; $('f-note').value = c ? c.note : '';
+  $('f-name').value = c ? c.name : from ? fullName(from) : ''; $('f-contact').value = c ? c.contact : from ? from.email : ''; $('f-note').value = c ? c.note : from && from.from ? 'Sent by ' + from.from : '';
   $('form-error').textContent = ''; $('form-save').disabled = false;
   $('dlg-form').showModal(); $('f-name').focus();
 }
