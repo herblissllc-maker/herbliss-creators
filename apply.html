@@ -119,8 +119,6 @@ input[aria-invalid=true]{border-color:var(--red);background:#fff3ee}
 .acts{display:flex;gap:14px;justify-content:space-between;align-items:center}.acts .btn:last-child{margin-left:auto}
 .vid+.vid{border-top:2px solid var(--deep);padding-top:18px}
 .seen{margin-top:12px;display:grid;gap:8px}
-.seen iframe,.seen video{width:100%;aspect-ratio:16/9;border:2px solid var(--deep);background:#000;display:block}
-.seen.tall iframe,.seen.tall video{width:min(100%,200px);aspect-ratio:9/16;margin:0 auto}
 .link{border:0;background:none;padding:8px 0;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;justify-self:start}
 @media(max-width:860px){
   header .in,.two,.jar,.pay,.get,.next{grid-template-columns:minmax(0,1fr)}
@@ -303,7 +301,7 @@ input[aria-invalid=true]{border-color:var(--red);background:#fff3ee}
   </form>
   <form id="s2" class="db" novalidate hidden>
     <div class="stack" style="gap:10px"><h2 tabindex="-1" id="dt2">Show us your work</h2>
-    <p>Paste the link to a video you made, AI or not. Instagram, YouTube and Google Drive work best. If it plays here, it plays for us.</p></div>
+    <p>Paste the link to a video you made, AI or not. Instagram, YouTube and Google Drive work best.</p></div>
     <div id="vids" class="stack"></div>
     <button type="button" class="link" id="more">Add another video</button>
     <p class="err" id="e-send" role="alert"></p>
@@ -406,8 +404,8 @@ $('s1').onsubmit=e=>{e.preventDefault();
 $('back').onclick=()=>{show(1);$('first').focus()};
 
 const WHY={bad:'That does not look like a link.',profile:'That opens a profile. Open one video and copy its link.',folder:'That is a folder. Share the link of one video file inside it.',
- 'tiktok-short':'That link does not play on our page. Paste the same video from Instagram, YouTube or Google Drive.',unknown:'We cannot play that link here. Use Instagram, YouTube, Google Drive, Vimeo, Loom or Streamable.',
- tiktok:'That link does not play on our page. Paste the same video from Instagram, YouTube or Google Drive.'};
+ 'tiktok-short':'We cannot play that link. Paste the same video from Instagram, YouTube or Google Drive.',unknown:'We cannot play that link. Use Instagram, YouTube, Google Drive, Vimeo, Loom or Streamable.',
+ tiktok:'We cannot play that link. Paste the same video from Instagram, YouTube or Google Drive.'};
 const plays=f=>f.v.src&&f.v.kind!=='TikTok';
 const fields=[];
 function addVid(){
@@ -420,8 +418,8 @@ function addVid(){
     return f.wait=herbVideoFind(inp.value).then(v=>{if(run!==f.run)return;if(f.v.src!==v.src||!v.src||v.kind==='TikTok'){seen.replaceChildren();seen.hidden=true}
       const same=f.v.src&&f.v.src===v.src;f.v=v;
       if(v.kind==='TikTok'){if(!fields.some(plays))err(f.id,WHY.tiktok)}
-      else if(v.src&&!same){fields.forEach(x=>{if(x.v.kind==='TikTok')err(x.id,'')});const p=document.createElement('p');p.className='hint';p.textContent=v.kind==='Google Drive'?'If it asks for access, open Share in Drive and choose "Anyone with the link".':v.kind==='Instagram'||v.kind==='Facebook'?'If it does not show, the account or the video is private.':'Press play to check it is the right one.';
-        seen.className='seen'+(v.tall?' tall':'');seen.replaceChildren(herbPlayer(v,'Your video'),p);seen.hidden=false}
+      else if(v.src&&!same){fields.forEach(x=>{if(x.v.kind==='TikTok')err(x.id,'')});const p=document.createElement('p');p.className='hint';p.textContent=v.kind==='Google Drive'?'Link added. In Drive, open Share and choose "Anyone with the link", so we can watch it.':v.kind==='Instagram'||v.kind==='Facebook'?'Link added. Make sure the account is public, so we can watch it.':'Link added. Make sure the video is not private, so we can watch it.';
+        seen.replaceChildren(p);seen.hidden=false}
       else if(v.problem&&v.problem!=='empty')err(f.id,WHY[v.problem])})};
   inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(f.look,450)});
   $('more').hidden=fields.length>=3;return f}
